@@ -1,7 +1,7 @@
 """Blinded annotator guide labels (0/1) from category, path, and added line only.
 
-Two strictness levels approximate independent application of validation/annotator_guide.txt
-without access to detector ids or the private codebook key.
+Two strictness levels approximate application of validation/annotator_guide.txt.
+They are automated heuristics, not independent human annotations.
 """
 
 from __future__ import annotations
@@ -9,14 +9,23 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from risk_escape.detectors.base import is_docs_path, is_test_or_fixture_path, is_vendor_or_generated_path, normalize_path
-from risk_escape.detectors.rc2_secrets import SAFE_ENV_TEMPLATE_RE, _looks_like_placeholder
-
-_SHA40 = re.compile(r"@[0-9a-fA-F]{40}\b")
-_MUTABLE_REF = re.compile(r"@[\w./-]+$")
-_WRITE_SCOPE = re.compile(
-    r"(?i)\b(write-all|contents:\s*write|id-token:\s*write|packages:\s*write|pull-requests:\s*write|security-events:\s*write)"
+from risk_escape.detectors.base import (
+    is_docs_path,
+    is_test_or_fixture_path,
+    is_vendor_or_generated_path,
+    normalize_path,
 )
+from risk_escape.detectors.rc2_secrets import (
+    SAFE_ENV_TEMPLATE_RE,
+    _looks_like_placeholder,
+)
+from risk_escape.detectors.rc3_cicd import (
+    SHA40_RE,
+    USES_ACTION_RE,
+    WRITE_ALL_RE,
+    WRITE_SCOPE_RE,
+)
+
 _MANIFEST_MARKERS = re.compile(
     r"(?i)(dependencies|devDependencies|requirements|^\s*[\w.-]+\s*=\s*[\{\"']|\"\s*:\s*\"[\^~>=<])"
 )
@@ -48,9 +57,10 @@ def guide_label(category: str, file_path: str, added_line: str, *, strict: bool)
         if _NON_DEP.search(line) and not _MANIFEST_MARKERS.search(line):
             return 0
         base = Path(fp).name.lower()
-        if base in {"package.json", "pyproject.toml", "cargo.toml", "go.mod", "gemfile", "build.gradle", "build.gradle.kts"}:
-            if _MANIFEST_MARKERS.search(line) or any(tok in line for tok in ('": "', "= ", ">=", "~=", "^")):
-                return 1
+        if base in {"package.json", "pyproject.toml", "cargo.toml", "go.mod", "gemfile", "build.gradle", "build.gradle.kts"} and (
+            _MANIFEST_MARKERS.search(line) or any(tok in line for tok in ('": "', "= ", ">=", "~=", "^"))
+        ):
+            return 1
         if strict:
             return 0
         return 1 if _MANIFEST_MARKERS.search(line) else 0
@@ -77,14 +87,18 @@ def guide_label(category: str, file_path: str, added_line: str, *, strict: bool)
             return 0
         if low.lstrip().startswith("#"):
             return 0
-        if "uses:" in low or "- uses:" in low:
-            if _SHA40.search(line):
-                return 1
-            if _MUTABLE_REF.search(line) and "@" in line:
-                return 0 if strict else 1
-            if not strict and re.search(r"@[vV]?\d", line):
-                return 1
-        if _WRITE_SCOPE.search(line):
+        action = USES_ACTION_RE.match(line)
+        if action:
+            ref = action.group("ref")
+            if ref.startswith(("./", ".github/")):
+                return 0
+            if ref.startswith("docker://") and "@sha256:" in ref:
+                return 0
+            name, separator, version = ref.rpartition("@")
+            if not separator or not name or not version or SHA40_RE.fullmatch(version):
+                return 0
+            return 1
+        if WRITE_ALL_RE.match(line) or WRITE_SCOPE_RE.match(line):
             return 1
         return 0
 

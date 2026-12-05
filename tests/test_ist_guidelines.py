@@ -5,11 +5,17 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
+import pytest
+
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 TEX_DIR = PROJECT_ROOT / "tex"
 IST_MANUSCRIPT = TEX_DIR / "manuscript-ist.tex"
-HIGHLIGHTS = TEX_DIR / "Highlights.tex"
+HIGHLIGHTS = TEX_DIR / "highlights.tex"
 REFERENCES = TEX_DIR / "references.bib"
+pytestmark = pytest.mark.skipif(
+    not (IST_MANUSCRIPT.exists() and HIGHLIGHTS.exists() and REFERENCES.exists()),
+    reason="requires the private IST manuscript files",
+)
 
 
 def _text() -> str:

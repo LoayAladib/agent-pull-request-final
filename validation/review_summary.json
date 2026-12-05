@@ -1,0 +1,16 @@
+{
+  "review": "single-person rule-assisted detector review",
+  "sample_source": "cached agent-PR detections",
+  "sample_seed": 2027,
+  "confirmation": "The reviewer confirmed the suggested positive labels and reasons collectively; unresolved items remain unlabelled.",
+  "independent_review": false,
+  "sample_size": 400,
+  "confirmed_positive": 288,
+  "unresolved": 112,
+  "categories": {
+    "RC1": {"sampled": 152, "confirmed_positive": 99, "unresolved": 53},
+    "RC2": {"sampled": 41, "confirmed_positive": 0, "unresolved": 41},
+    "RC3": {"sampled": 82, "confirmed_positive": 82, "unresolved": 0},
+    "RC4": {"sampled": 125, "confirmed_positive": 107, "unresolved": 18}
+  }
+}

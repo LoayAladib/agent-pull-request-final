@@ -1,6 +1,6 @@
 Independent labeling guide (blinded). Do not consult any codebook or key file.
 
-For each row in annotation_sheet_blinded.csv, the detector flagged the added line
+For each row in your assigned blinded annotation sheet, the detector flagged the added line
 (added_line) in file_path as an instance of the indicator category shown. Decide
 whether the flag is a genuine instance of that risk. Enter 1 for a genuine risk,
 0 for a false positive. Use annotator_note for brief reasons (optional).
@@ -19,8 +19,9 @@ if the added file is a real environment or key file (not a template). 0 otherwis
 
 RC3 (CI/CD permissions): 1 if the added workflow line grants broader permissions
 (write scopes such as write-all or elevated contents/id-token/packages access), or
-pins a third-party action to a mutable branch or tag rather than a commit SHA.
-0 for compiled lock-file artifacts or local relative actions.
+references a third-party action by a mutable branch or tag rather than a commit SHA.
+0 for an action pinned to a full commit SHA, compiled lock-file artifacts, or local
+relative actions.
 
 RC4 (weakened controls): 1 if the added line disables an analysis, lint, or type
 check (suppression directive) or unconditionally skips a test. 0 if the suppression

@@ -669,6 +669,8 @@ def write_qualitative_sheet(frames: Mapping[str, Any], esc: pd.DataFrame, ctx: M
     The label columns are left empty on purpose: classifying each escape as an expected change,
     a plausible silent review, or a genuine miss is a human judgement that the authors must make.
     """
+    if out_csv.exists():
+        raise FileExistsError(f"Qualitative sample already exists; preserve or move it before generating a new sample: {out_csv}")
     rng = np.random.default_rng(SEED)
     escaped = esc[(esc.arm == "agent") & (esc.escape == 1)]["pr_id"].astype(int).tolist()
     url = prs.set_index("id")["html_url"]

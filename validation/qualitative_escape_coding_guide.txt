@@ -38,6 +38,7 @@ Rules
 Procedure
 ---------
 1. Coder A fills coder_a_label; Coder B fills coder_b_label independently.
-2. Run: PYTHONPATH=src python scripts/score_qualitative_escape.py
+2. Calculate nominal Cohen's kappa from the paired labels with
+   risk_escape.validation.codebook.cohens_kappa_nominal.
 3. Adjudicate disagreements into adjudicated_label (consensus or third tie-break).
 4. Report counts and Cohen's kappa in the manuscript when both coders are complete.

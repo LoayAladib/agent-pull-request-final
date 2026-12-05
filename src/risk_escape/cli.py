@@ -33,7 +33,6 @@ from risk_escape.config import (
     FIGURES_DIR,
     FROZEN_INDICATORS,
     GENERATED_DIR,
-    PROJECT_ROOT,
     PipelineConfig,
     RAW_RESULTS_DIR,
     ensure_directories,
@@ -74,7 +73,6 @@ from risk_escape.reporting.figures import (
 )
 from risk_escape.reporting.tables import generate_latex_artifacts
 from risk_escape.validation.codebook import evaluate_validation, stratified_validation_sample
-from risk_escape.validation.heldout import build_heldout_sheets
 
 
 def _log(msg: str) -> None:
@@ -898,14 +896,6 @@ def run_full_analysis(
         val_annotated.to_csv(out_dir / "validation_sample.csv", index=False)
     recall_df.to_csv(out_dir / "recall_audit_sample.csv", index=False)
 
-    heldout_info: dict = {}
-    if not is_baseline and out_subdir == "raw":
-        dev_samples = [val_sample_df]
-        for prev in sorted((PROJECT_ROOT / "backups").glob("*/results_raw/validation_sample.csv")):
-            dev_samples.append(pd.read_csv(prev))
-        heldout_info = build_heldout_sheets(agent_dets, dev_samples, PROJECT_ROOT / "validation" / "heldout")
-        _log(f"Held-out validation sheet: {heldout_info.get('n_items', 0)} items")
-
     # Task-type conventional-commit accuracy sanity check
     conv_sub = agent_cov_df[agent_cov_df["task_is_conventional"]]
     task_conv_n = int(len(conv_sub))
@@ -989,7 +979,6 @@ def run_full_analysis(
         "chance_human": chance_human,
         "per_agent": per_agent,
         "d7_timing": _d7_timing_summary(agent_dets, human_dets, set(agent_merged_cov["pr_id"].astype(int))),
-        "heldout_validation": heldout_info,
         "escape_agent_d3": esc_a_clean,
         "escape_human_d3": esc_h_clean,
         "attention_comparison": attention_comparison,

@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
+import csv
 import json
+from collections import Counter
+
 import pytest
 
-from risk_escape.config import RAW_RESULTS_DIR, TEX_DIR
+from risk_escape.config import PROJECT_ROOT, RAW_RESULTS_DIR, TEX_DIR
 from risk_escape.reporting.tables import _hu
 
 MANUSCRIPT = TEX_DIR / "manuscript-ist.tex"
@@ -140,22 +143,43 @@ def test_d7_timing_numbers(summary: dict, text: str):
     assert tex_int(d7["agent_merged_prs_later_disclosed_only"]) in text
 
 
-def test_heldout_codebook_numbers(summary: dict, text: str):
-    held = summary.get("heldout_validation")
-    if not held:
-        pytest.skip("summary predates the held-out sample")
-    n = held["n_items"]
-    agree = round(n * held["codebook_precision_pct"] / 100.0)
-    assert f"{agree} of {n} instances ({_hu(held['codebook_precision_pct'], 1)}\\%)" in text
+def test_replacement_review_numbers(text: str):
+    review = json.loads((PROJECT_ROOT / "validation" / "review_summary.json").read_text(encoding="utf-8"))
+    table = text.split("\\label{tab:heldout_precision}", 1)[0].rsplit("\\begin{table}", 1)[1]
+    for category, row in review["categories"].items():
+        assert row["sampled"] == row["confirmed_positive"] + row["unresolved"]
+        assert f"{category} & {row['sampled']} & {row['confirmed_positive']} & {row['unresolved']}" in table
+    for field in ("sampled", "confirmed_positive", "unresolved"):
+        total = "sample_size" if field == "sampled" else field
+        assert sum(row[field] for row in review["categories"].values()) == review[total]
+    assert f"Frozen (RC1--RC4) & {review['sample_size']} & {review['confirmed_positive']} & {review['unresolved']}" in table
+    assert "unresolved entries are not negative labels" in table
+    assert "single-person, rule-assisted review" in table
 
-    dual = held.get("dual_annotation")
-    if not dual:
-        pytest.skip("summary predates held-out dual annotation")
-    assert "0.56" in text
-    assert f"{_hu(dual['adjudicated_precision_pct'], 1)}\\%" in text
-    assert f"{dual['adjudicated_n_positive']} of {n}" in text
-    adj_ci = dual["adjudicated_ci95_pct"]
-    assert f"{_hu(adj_ci[0], 1)}--{_hu(adj_ci[1], 1)}" in text
+
+def test_replacement_review_matches_private_suggestions():
+    review_dir = PROJECT_ROOT / "validation" / "heldout"
+    review = json.loads((PROJECT_ROOT / "validation" / "review_summary.json").read_text(encoding="utf-8"))
+    suggestions_path = review_dir / "rule_suggestions.csv"
+    sheet_path = review_dir / "annotator_a.csv"
+    if not suggestions_path.exists() or not sheet_path.exists():
+        pytest.skip("requires the private replacement review files")
+    with suggestions_path.open(newline="", encoding="utf-8-sig") as f:
+        suggestions = list(csv.DictReader(f))
+    with sheet_path.open(newline="", encoding="utf-8-sig") as f:
+        sheet = list(csv.DictReader(f))
+    by_id = {row["item_id"]: row for row in suggestions}
+    assert len(by_id) == len(suggestions) == len(sheet) == review["sample_size"]
+    assert len({row["item_id"] for row in sheet}) == review["sample_size"]
+    assert set(by_id) == {row["item_id"] for row in sheet}
+    counts = Counter(
+        (row["indicator_category"], by_id[row["item_id"]]["suggested_label"])
+        for row in sheet
+    )
+    assert {label for _, label in counts} == {"", "1"}
+    for category, row in review["categories"].items():
+        assert counts[category, "1"] == row["confirmed_positive"]
+        assert counts[category, ""] == row["unresolved"]
 
 
 def test_pilot_and_matched_prevalence_narrative(summary: dict, text: str):

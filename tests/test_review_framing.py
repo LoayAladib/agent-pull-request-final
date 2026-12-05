@@ -4,9 +4,14 @@ from __future__ import annotations
 
 import re
 
+import pytest
+
 from risk_escape.config import TEX_DIR
 
-TEXT = (TEX_DIR / "manuscript-ist.tex").read_text(encoding="utf-8")
+MANUSCRIPT = TEX_DIR / "manuscript-ist.tex"
+if not MANUSCRIPT.exists():
+    pytest.skip("requires the private IST manuscript", allow_module_level=True)
+TEXT = MANUSCRIPT.read_text(encoding="utf-8")
 FROZEN = ("D1", "D2", "D3", "D7", "S1", "S3", "W1", "W3", "C1", "C2")
 
 

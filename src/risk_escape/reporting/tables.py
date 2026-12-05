@@ -616,16 +616,16 @@ def generate_latex_artifacts(summary: dict, out_dir: Path) -> tuple[Path, Path]:
         a_lines.extend(["\\bottomrule", "\\end{tabularx}", "\\end{table}"])
         tables.append("\n".join(a_lines))
 
-    # Table: Validation Precision
+    # Table: Development codebook-positive rates
     if val.get("by_category"):
         v_lines = [
             "\\begin{table}[htbp]",
-            f"\\caption{{Detector precision on {tex_int(val['overall']['n'])} stratified sampled instances (codebook-adjudicated).}}",
+            f"\\caption{{Development codebook-positive rates on {tex_int(val['overall']['n'])} stratified sampled instances. Intervals describe sampled positive proportions, not independently validated detector precision.}}",
             "\\label{tab:precision}",
             "\\centering",
             "\\begin{tabular}{@{}lrrrr@{}}",
             "\\toprule",
-            "Category & $n$ sampled & TP & Precision (\\%) & 95\\% CI \\\\",
+            "Category & $n$ sampled & Codebook-positive & Positive (\\%) & 95\\% CI \\\\",
             "\\midrule",
         ]
         for r in val["by_category"]:

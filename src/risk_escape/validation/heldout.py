@@ -1,4 +1,4 @@
-"""Held-out precision sample drawn after the detector rules were frozen, for independent labelling."""
+"""Draw a private held-out sample for detector review."""
 
 from __future__ import annotations
 
@@ -8,7 +8,10 @@ import pandas as pd
 
 from risk_escape.config import FROZEN_INDICATORS
 from risk_escape.detectors.base import Detection
-from risk_escape.validation.codebook import codebook_instrument_label, stratified_validation_sample
+from risk_escape.validation.codebook import (
+    codebook_instrument_label,
+    stratified_validation_sample,
+)
 
 ITEM_KEY = ("pr_id", "indicator_id", "file_path", "line_start")
 
@@ -55,17 +58,16 @@ def build_heldout_sheets(
             "file_path": sample["file_path"],
             "added_line": sample["snippet"],
             "annotator_label_1_or_0": "",
-            "annotator_b_label_1_or_0": "",
             "annotator_note": "",
         }
     )
-    key = sample[["item_id", "pr_id", "indicator_id", "codebook_label", "codebook_reason"]]
+    key = sample[["item_id", "pr_id", "indicator_id", "file_path", "line_start", "codebook_label", "codebook_reason"]]
     blinded_path = out_dir / "annotation_sheet_heldout_blinded.csv"
     key_path = out_dir / "annotation_key_heldout_DO_NOT_SHARE.csv"
     blinded.to_csv(blinded_path, index=False)
     key.to_csv(key_path, index=False)
     return {
-        "n_items": int(len(sample)),
+        "n_items": len(sample),
         "n_excluded_dev_items": len(used),
         "by_category": {str(k): int(v) for k, v in sample["category"].value_counts().sort_index().items()},
         "codebook_precision_pct": round(100.0 * float(sample["codebook_label"].mean()), 2),

@@ -9,7 +9,7 @@ import pytest
 from risk_escape.config import FIGURES_DIR, GENERATED_DIR, RAW_RESULTS_DIR, TEX_DIR
 
 MANUSCRIPT = TEX_DIR / "manuscript-ist.tex"
-HIGHLIGHTS = TEX_DIR / "Highlights.tex"
+HIGHLIGHTS = TEX_DIR / "highlights.tex"
 GENERATED_TABLES = GENERATED_DIR / "tables.tex"
 SUMMARY_JSON = RAW_RESULTS_DIR / "summary.json"
 FIGURES = ("forest_rq1", "escape_by_size", "persistence_km", "chance_localization", "framework_coverage", "study_overview", "takeaway_model")
@@ -22,6 +22,8 @@ def test_ist_manuscript_is_self_contained_and_clean():
     assert "\\journal{Information and Software Technology}" in text
     assert "\\bibliographystyle{elsarticle-num}" in text
     assert "\\input{generated/" not in text
+    assert "Marginal odds ratios for agent versus human PRs in the exact-matched sample" in text
+    assert "These are not conditional paired odds ratios." in text
     assert "\\ph{" not in text
     assert "VERIFY" not in text
     assert "mint before final submission" not in text
@@ -46,6 +48,63 @@ def test_figures_are_not_copied_to_tex(tmp_path, monkeypatch):
     assert paths == [tmp_path / "results" / "figures" / "framework_coverage.png"]
     assert paths[0].is_file()
     assert not tex_dir.exists()
+
+
+@pytest.mark.parametrize("plot_name", ["plot_framework_coverage", "plot_study_overview", "plot_takeaway_model"])
+def test_schematic_labels_fit_their_boxes(tmp_path, monkeypatch, plot_name):
+    from risk_escape.reporting import figures
+
+    original_box = figures._schematic_box
+    boxes = []
+
+    def record_box(ax, *args, **kwargs):
+        original_box(ax, *args, **kwargs)
+        boxes.append((ax.patches[-1], ax.texts[-1]))
+
+    def check_layout(fig, out_dir, stem):
+        fig.canvas.draw()
+        renderer = fig.canvas.get_renderer()
+        for patch, label in boxes:
+            box = patch.get_window_extent(renderer)
+            text = label.get_window_extent(renderer)
+            assert box.x0 < text.x0 < text.x1 < box.x1, label.get_text()
+            assert box.y0 < text.y0 < text.y1 < box.y1, label.get_text()
+        figures.plt.close(fig)
+        return []
+
+    monkeypatch.setattr(figures, "_schematic_box", record_box)
+    monkeypatch.setattr(figures, "_save", check_layout)
+    getattr(figures, plot_name)(tmp_path)
+    assert boxes
+
+
+def test_chance_plot_aligns_coincident_markers_and_legend(tmp_path, monkeypatch):
+    from risk_escape.reporting import figures
+
+    rows = [
+        {"key": f"D{i}", "instances": 10, "observed_localized_pct": 20, "chance_localized_pct": 20}
+        for i in range(1, 4)
+    ]
+    overall = {"observed_rer_pct": 50, "observed_rer_ci": [40, 60], "chance_rer_pct": 50, "n_prs": 10}
+
+    def check_layout(fig, out_dir, stem):
+        fig.canvas.draw()
+        ax = fig.axes[0]
+        chance, observed, chance_outline = ax.collections[:3]
+        chance_xy = ax.transData.transform(chance.get_offsets())
+        observed_xy = ax.transData.transform(observed.get_offsets())
+        assert all(chance_xy[:, 1] == observed_xy[:, 1])
+        assert chance.get_sizes()[0] == observed.get_sizes()[0] == chance_outline.get_sizes()[0]
+        assert chance.get_zorder() < observed.get_zorder() < chance_outline.get_zorder()
+        assert (chance.get_offsets() == chance_outline.get_offsets()).all()
+        assert all(line.get_ydata()[0] == line.get_ydata()[1] for line in ax.lines)
+        legend = ax.get_legend().get_window_extent(fig.canvas.get_renderer())
+        assert all(y < legend.y0 for y in chance_xy[:, 1])
+        figures.plt.close(fig)
+        return []
+
+    monkeypatch.setattr(figures, "_save", check_layout)
+    figures.plot_chance_localization({"instance_rows": rows, "overall": overall}, None, tmp_path)
 
 
 @pytest.mark.skipif(not HIGHLIGHTS.exists(), reason="highlights file not written yet")

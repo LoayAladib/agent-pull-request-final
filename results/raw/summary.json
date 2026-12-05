@@ -1619,32 +1619,6 @@
       "UNKNOWN": 15
     }
   },
-  "heldout_validation": {
-    "n_items": 400,
-    "n_excluded_dev_items": 769,
-    "by_category": {
-      "RC1": 146,
-      "RC2": 60,
-      "RC3": 80,
-      "RC4": 114
-    },
-    "codebook_precision_pct": 99.5,
-    "blinded_sheet": "/Users/loay.aladib/Downloads/agent-pull-request-final/validation/heldout/annotation_sheet_heldout_blinded.csv",
-    "private_key": "/Users/loay.aladib/Downloads/agent-pull-request-final/validation/heldout/annotation_key_heldout_DO_NOT_SHARE.csv",
-    "seed": 2026,
-    "dual_annotation": {
-      "n_items": 400,
-      "agreement_pct": 81.8,
-      "cohens_kappa_annotators": 0.5595,
-      "adjudicated_precision_pct": 63.5,
-      "adjudicated_n_positive": 254,
-      "adjudicated_ci95_pct": [
-        58.67,
-        68.07
-      ],
-      "cohens_kappa_adjudicated_vs_codebook": 0.0037
-    }
-  },
   "escape_agent_d3": {
     "delta": 3,
     "mode": "hunk",

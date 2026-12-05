@@ -1569,7 +1569,6 @@
       "UNKNOWN": 8
     }
   },
-  "heldout_validation": {},
   "escape_agent_d3": {
     "delta": 3,
     "mode": "hunk",

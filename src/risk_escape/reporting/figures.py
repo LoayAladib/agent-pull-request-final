@@ -84,7 +84,7 @@ def _save(fig: plt.Figure, out_dir: Path, stem: str) -> list[Path]:
 
 
 def plot_forest_rq1(cem_result: dict, out_dir: Path) -> list[Path]:
-    """Forest plot of matched agent-vs-human odds ratios with 95% exact/Haldane CIs."""
+    """Forest plot of marginal odds ratios in the exact-matched sample."""
     rows = cem_result["indicator_rows"]
     if not rows:
         return []
@@ -129,7 +129,7 @@ def plot_forest_rq1(cem_result: dict, out_dir: Path) -> list[Path]:
     ax.set_xscale("log")
     ax.set_yticks(y_pos)
     ax.set_yticklabels(labels, fontsize=TICK_SIZE)
-    ax.set_xlabel("Matched odds ratio, agent vs. human (log scale)")
+    ax.set_xlabel("Marginal odds ratio, agent vs. human (log scale)")
     _style_axes(ax, grid_axis="x")
     ax.legend(loc="lower right", fontsize=LEGEND_SIZE)
     fig.tight_layout()
@@ -210,9 +210,8 @@ def plot_persistence_km(events_df: pd.DataFrame, out_dir: Path) -> list[Path]:
     x_max = 380
     ax_cat.set_xlim(0, x_max)
     ax_cat.set_ylim(0, 105)
-    ax_cat.set_xlabel("Days since merge (right-censored at 2026-11-30)")
     ax_cat.set_ylabel("Indicators surviving on default branch (%)")
-    ax_cat.set_title("(a) By risk category (random sample)", fontweight="bold", pad=8)
+    ax_cat.set_title("(a) By risk category\n(random sample)", fontweight="bold", pad=8)
     ax_cat.legend(loc="lower left", handlelength=2.4)
     _style_axes(ax_cat, grid_axis="both")
     for d in (30, 90, 180, 365):
@@ -229,12 +228,13 @@ def plot_persistence_km(events_df: pd.DataFrame, out_dir: Path) -> list[Path]:
             if not sub.empty:
                 _draw_km(ax_att, sub, col, lbl, ls=ls)
         ax_att.set_xlim(0, x_max)
-        ax_att.set_xlabel("Days since merge (right-censored at 2026-11-30)")
-        ax_att.set_title("(b) By review status (random sample + supplement)", fontweight="bold", pad=8)
+        ax_att.set_title("(b) By review status\n(random sample + supplement)", fontweight="bold", pad=8)
         ax_att.legend(loc="lower left", handlelength=2.4)
         _style_axes(ax_att, grid_axis="both")
+        fig.supxlabel("Days since merge (right-censored at 2026-11-30)", fontsize=LABEL_SIZE)
 
     if not has_attention:
+        ax_cat.set_xlabel("Days since merge (right-censored at 2026-11-30)")
         fig.tight_layout()
     return _save(fig, out_dir, "persistence_km")
 
@@ -256,10 +256,13 @@ def plot_chance_localization(chance_agent: dict, chance_human: dict | None, out_
     y = np.arange(len(rows))
     for yi, r in zip(y, rows):
         ax_i.plot([r["chance_localized_pct"], r["observed_localized_pct"]], [yi, yi], color=GREY_LIGHT, linewidth=LINE_W, zorder=1)
-    ax_i.scatter([r["chance_localized_pct"] for r in rows], y, marker="o", facecolors="white", edgecolors=GREY, s=42, zorder=2, label="Chance (random comment placement)")
-    ax_i.scatter([r["observed_localized_pct"] for r in rows], y, marker="o", color=BLUE, s=42, zorder=3, label="Observed")
+    chance_values = [r["chance_localized_pct"] for r in rows]
+    ax_i.scatter(chance_values, y, marker="o", facecolors="white", edgecolors=GREY, s=55, zorder=2, label="Chance (random comment placement)")
+    ax_i.scatter([r["observed_localized_pct"] for r in rows], y, marker="o", color=BLUE, s=55, zorder=3, label="Observed")
+    ax_i.scatter(chance_values, y, marker="o", facecolors="none", edgecolors=GREY, s=55, zorder=4)
     ax_i.set_yticks(y)
     ax_i.set_yticklabels([f"{r['key']} (n={r['instances']:,})" for r in rows], fontsize=LEGEND_SIZE)
+    ax_i.set_ylim(-0.6, len(rows) + 1.4)
     ax_i.set_xlabel("Instances with a localised comment (%)")
     ax_i.set_title("(a) Instance-level localisation, agent PRs", fontweight="bold", pad=8)
     _style_axes(ax_i, grid_axis="x")
@@ -403,8 +406,8 @@ def plot_framework_coverage(out_dir: Path) -> list[Path]:
         ("Agent PR adds a\nrisk-bearing hunk", "Risk introduction", "RQ1: adjusted OR for\nany indicator: 0.89"),
         ("Hunk is visible\nin the diff", "Visibility", "Controlled by the\nchance baseline"),
         ("Reviewer comment\nnear the hunk?", "Localisation", "RQ2: anchor-rule escape\n3.1 points above chance"),
-        ("No nearby comment:\nPR escapes and\nmerges", "Escape", "RQ3: 57.1% of risky\nreviewed agent PRs"),
-        ("Risk persists on the\ndefault branch", "Persistence", "RQ4: overall sample,\n59.1% after one year"),
+        ("No nearby\ncomment; PR\nescapes and\nmerges", "Escape", "RQ3: 57.1% of risky\nreviewed agent PRs"),
+        ("Risk persists on\nthe default branch", "Persistence", "RQ4: overall sample,\n59.1% after one year"),
     ]
     n = len(stages)
     gap = 3.2
@@ -458,7 +461,7 @@ def plot_study_overview(out_dir: Path) -> list[Path]:
         face=SCHEMATIC_FACE_STAGE,
         lw=1.15,
     )
-    _schematic_box(ax, 29, 28, 24, 14, "Codebook audit and\nheld-out blinded sample")
+    _schematic_box(ax, 29, 28, 24, 14, "Rule-assisted single-\nperson detector review")
     rq_boxes = [
         (72, 72, "RQ1 Prevalence\nCEM and within-\nrepository model"),
         (72, 56, "RQ2 Localisation\nvs. chance baseline"),
@@ -466,15 +469,15 @@ def plot_study_overview(out_dir: Path) -> list[Path]:
         (72, 24, "RQ4 Persistence\nKaplan-Meier on clones"),
     ]
     for x, y, txt in rq_boxes:
-        _schematic_box(ax, x, y, 25, 12.5, txt, face=SCHEMATIC_FACE_STAGE, weight="bold", fontsize=8.8)
+        _schematic_box(ax, x, y, 25, 14.5, txt, face=SCHEMATIC_FACE_STAGE, weight="bold", fontsize=8.8)
     detect_mid_x = 29 + 12
     detect_right = 29 + 24
-    _schematic_arrow(ax, 25, 69, 29, 61, style="elbow")
-    _schematic_arrow(ax, 25, 51, 29, 55, style="elbow")
+    _schematic_arrow(ax, 25, 69, 29, 62)
+    _schematic_arrow(ax, 25, 51, 29, 52)
     _schematic_v_arrow(ax, detect_mid_x, 74, 66)
-    _schematic_v_arrow(ax, detect_mid_x, 48, 44)
-    for y in (78, 62, 46, 30):
-        _schematic_arrow(ax, detect_right, 57, 72, y)
+    _schematic_v_arrow(ax, detect_mid_x, 48, 42)
+    for source_y, target_y in ((64, 79.25), (60, 63.25), (54, 47.25), (50, 31.25)):
+        _schematic_arrow(ax, detect_right, source_y, 72, target_y)
     fig.tight_layout(pad=0.35)
     return _save(fig, out_dir, "study_overview")
 
@@ -493,7 +496,7 @@ def plot_takeaway_model(out_dir: Path) -> list[Path]:
     stages = [
         "Agent PR\nwith a risk\nindicator",
         "Risk indicator\nvisible in\nthe patch",
-        "Review escape\n57.1% of risky\nreviewed agent PRs",
+        "Review escape\n57.1% of risky\nreviewed agent\nPRs",
         "Overall sample\n59.1% remain\nafter one year",
         "Recommended\nmitigation",
     ]
@@ -502,7 +505,7 @@ def plot_takeaway_model(out_dir: Path) -> list[Path]:
         "SHA pinning\nenforcement (W3)",
         "Permission review\nprompts (W1)",
         "Suppression-warning\nreview gates\n(C1, C2)",
-        "Review assignment for\ndependency changes\n(D1-D3, D7)",
+        "Review assignment\nfor dependency\nchanges (D1-D3, D7)",
     ]
     fig, ax = _schematic_canvas(TEXT_WIDTH_IN, 3.75)
     for i in range(n):
@@ -522,7 +525,7 @@ def plot_takeaway_model(out_dir: Path) -> list[Path]:
             _schematic_h_arrow(ax, x + w + 0.45, x + w + gap - 0.45, y_top + h_top / 2)
     from matplotlib.patches import FancyBboxPatch
 
-    pad = 1.8
+    pad = 1.0
     fit = FancyBboxPatch(
         (margin_x - pad, y_bot - pad),
         100 - 2 * margin_x + 2 * pad,

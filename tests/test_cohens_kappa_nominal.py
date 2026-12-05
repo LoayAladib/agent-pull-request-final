@@ -11,8 +11,13 @@ def test_nominal_kappa_on_qualitative_scores_file() -> None:
     from pathlib import Path
 
     import pandas as pd
+    import pytest
 
-    scores = json.loads((Path(__file__).resolve().parents[1] / "validation" / "qualitative_escape_scores.json").read_text())
-    df = pd.read_csv(Path(__file__).resolve().parents[1] / "validation" / "qualitative_escape_sample.csv")
+    validation = Path(__file__).resolve().parents[1] / "validation"
+    sample = validation / "qualitative_escape_sample.csv"
+    if not sample.exists():
+        pytest.skip("requires the private qualitative coding sample")
+    scores = json.loads((validation / "qualitative_escape_scores.json").read_text())
+    df = pd.read_csv(sample)
     k = cohens_kappa_nominal(df["coder_a_label"].astype(str).tolist(), df["coder_b_label"].astype(str).tolist())
     assert k == scores["cohens_kappa"]
