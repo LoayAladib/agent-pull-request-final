@@ -406,11 +406,11 @@ def _schematic_v_arrow(ax: plt.Axes, x: float, y0: float, y1: float) -> None:
 def plot_framework_coverage(out_dir: Path) -> list[Path]:
     """Five-stage review coverage framework (Figure fig:framework)."""
     stages = [
-        ("Agent PR adds a\nrisk-bearing hunk", "Risk introduction", "RQ1: same rate as humans;\nmore W1, W3"),
+        ("Agent PR adds a\nrisk-bearing hunk", "Risk introduction", "RQ1: adjusted OR for\nany indicator: 0.89"),
         ("Hunk is visible\nin the diff", "Visibility", "Controlled by the\nchance baseline"),
-        ("Reviewer comment\nnear the hunk?", "Localisation", "RQ2: comments near risk\nabout as often as chance"),
-        ("No: risk escapes review,\nPR merges", "Escape", "RQ3: 57.1% of risky reviewed\nagent PRs"),
-        ("Risk persists on the\ndefault branch", "Persistence", "RQ4: 59.1% remain\nafter one year"),
+        ("Reviewer comment\nnear the hunk?", "Localisation", "RQ2: anchor-rule escape\n3.1 points above chance"),
+        ("No nearby comment:\nPR escapes and\nmerges", "Escape", "RQ3: 57.1% of risky\nreviewed agent PRs"),
+        ("Risk persists on the\ndefault branch", "Persistence", "RQ4: overall sample,\n59.1% after one year"),
     ]
     n = len(stages)
     gap = 3.2
@@ -498,10 +498,10 @@ def plot_takeaway_model(out_dir: Path) -> list[Path]:
     y_top = 58
     y_bot = 22
     stages = [
-        "Agent PR\nmore W1, W3;\nlarger patches",
-        "Risk indicator\ninside a large,\nmixed patch",
+        "Agent PR\nwith a risk\nindicator",
+        "Risk indicator\nvisible in\nthe patch",
         "Review escape\n57.1% of risky\nreviewed agent PRs",
-        "Persistence\n59.1% remain\nafter one year",
+        "Overall sample\n59.1% remain\nafter one year",
         "Recommended\nmitigation",
     ]
     mitigations = [

@@ -156,3 +156,56 @@ def test_heldout_codebook_numbers(summary: dict, text: str):
     assert f"{dual['adjudicated_n_positive']} of {n}" in text
     adj_ci = dual["adjudicated_ci95_pct"]
     assert f"{_hu(adj_ci[0], 1)}--{_hu(adj_ci[1], 1)}" in text
+
+
+def test_pilot_and_matched_prevalence_narrative(summary: dict, text: str):
+    results = text.split("\\section{Results}", 1)[1].split("\\subsection{Review localisation", 1)[0]
+    pilot = summary["pilot"]
+    assert f"{_hu(pilot['any_candidate_pct'], 2)}\\% of PRs with patch text" in results
+    assert f"{_hu(pilot['any_frozen_pct'], 2)}\\% at least one of the ten frozen indicators" in results
+    cem = summary["cem_exact"]
+    assert (
+        f"{_hu(cem['overall_agent_risky_pct'], 2)}\\% of agent PRs and "
+        f"{_hu(cem['overall_human_risky_pct'], 2)}\\% of human PRs"
+    ) in results
+
+
+def test_chance_and_review_status_narratives(summary: dict, text: str):
+    localisation = text.split("\\subsection{Review localisation", 1)[1].split("\\subsection{Review escape", 1)[0]
+    chance = summary["chance_agent"]["overall"]
+    assert (
+        f"{_hu(chance['observed_rer_pct'], 1)}\\% of risky reviewed agent PRs escape under the anchor rule, "
+        f"against {_hu(chance['chance_rer_pct'], 1)}\\% expected by chance"
+    ) in localisation
+    assert chance["difference_pp"] > 0
+    assert f"The observed escape rate is {_hu(chance['difference_pp'], 1)} points higher" in localisation
+
+    persistence = text.split("\\subsection{Persistence after merge", 1)[1].split("\\subsection{Detector validation}", 1)[0]
+    km = summary["persistence"]["kaplan_meier"]["by_review_attention"]
+    assert (
+        f"30-day survival of {_hu(km['localized']['surv_30d_pct'], 1)}\\%, compared with "
+        f"{_hu(km['escaped_reviewed']['surv_30d_pct'], 1)}\\%"
+    ) in persistence
+    assert (
+        f"their survival is {_hu(km['localized']['surv_365d_pct'], 1)}\\%, compared with "
+        f"{_hu(km['escaped_reviewed']['surv_365d_pct'], 1)}\\%"
+    ) in persistence
+    assert f"{_hu(km['unreviewed']['surv_365d_pct'], 1)}\\% for indicators in PRs without inline comments" in persistence
+
+
+def test_within_repository_and_escape_regression_narratives(summary: dict, text: str):
+    within = text.split("\\paragraph{Within-repository regression}", 1)[1].split("\\begin{table}", 1)[0]
+    models = {row["outcome"]: row["terms"][0] for row in summary["within_repo"]["per_indicator"] if row.get("terms")}
+    for ident in ("D7", "W1", "W3", "C1"):
+        assert f"{_hu(models[f'has_{ident}']['or'], 2)} for \\texttt{{{ident}}}" in within
+    assert f"$p_{{\\mathrm{{adj}}}}={_hu(models['has_C1']['p_adj'], 3)}$" in within
+    assert f"multiplicity-adjusted $p$-value is {_hu(models['has_W3']['p_adj'], 2)}" in within
+
+    escape = text.split("Escape increases with patch size", 1)[1].split("\\begin{figure}", 1)[0]
+    rows = {row["feature"]: row for row in summary["regression"]["rows"]}
+    reviewers = rows["n_reviewers"]
+    assert (
+        f"More reviewers are associated with lower odds ({_hu(reviewers['or'], 2)}, "
+        f"{_hu(reviewers['ci_low'], 2)}--{_hu(reviewers['ci_high'], 2)})"
+    ) in escape
+    assert reviewers["ci_high"] < 1

@@ -76,13 +76,13 @@ def test_novelty_statement_in_introduction_and_conclusion() -> None:
 def test_takeaway_figure_and_interventions() -> None:
     text = TEXT
     assert "\\label{fig:takeaway}" in text
-    assert "Recom\\-mended mitigation" in text
+    assert "recommended interventions have not been evaluated" in text
     for name in (
-        "Risk highlighting",
-        "SHA pinning enforcement",
-        "Permission review prompts",
-        "Suppression-warning review gates",
-        "Review assignment for dependency changes",
+        "risk highlighting",
+        "SHA pinning checks",
+        "permission review prompts",
+        "review gates",
+        "review assignment and advisory checks",
     ):
         assert name in text, name
-    assert "What should code-hosting platforms and agent builders do tomorrow?" in text
+    assert "What might code-hosting platforms and agent builders evaluate?" in text

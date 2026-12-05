@@ -138,7 +138,7 @@ def test_review_funnel_and_bots(r: dict, text: str):
         assert f"{label} & {n(count)} & {pct(100 * count / total)} \\\\" in text
     assert f"Review events without an inline comment account for {n(f['review_event_without_inline'])} of the {n(f['any_human_review_event'])}" in text
     neither = 100 - 100 * b["with_bot_or_human_on_risky_hunk"] / total
-    assert f"in {pct(neither)}\\% of them neither does" in text
+    assert f"in {pct(neither)}\\% neither does" in text
 
 
 def test_alert_burden(r: dict, text: str):
@@ -188,7 +188,8 @@ def test_qualitative_sheet_counts(r: dict, text: str):
     if scores_path.exists():
         scores = json.loads(scores_path.read_text(encoding="utf-8"))
         k = scores["cohens_kappa"]
-        assert f"$\\kappa=0.82" in text or f"$\\kappa={k:.2f}" in text or "Cohen's $\\kappa$ between the two coders is 0.82" in text
+        assert f"$\\kappa={k:.2f}" in text
+        assert f"Cohen's $\\kappa$ between the two coders is {k:.2f}" in text
         adj = scores["adjudicated_counts"]
         assert f"{adj['silent_review']} \\emph{{silent review}}" in text or f"{adj['silent_review']} silent review" in text
         assert f"{adj['miss']} \\emph{{miss}}" in text
@@ -202,18 +203,19 @@ def test_within_repo_bootstrap_intervals(text: str):
     boot = json.loads(path.read_text(encoding="utf-8"))
     summary = json.loads((RAW_RESULTS_DIR / "summary.json").read_text(encoding="utf-8"))
     model = {f["outcome"][4:]: f["terms"][0] for f in summary["within_repo"]["per_indicator"] if f.get("terms")}
+    table = text.split("\\label{tab:within_repo}", 1)[0].rsplit("\\begin{table}", 1)[1]
     for ind, b in boot.items():
         assert pct(b["or"], 2) == pct(model[ind]["or"], 2), "bootstrap refit must reproduce the published point estimate"
         assert b["replicates"] >= 190
         assert f"{ci(*b['ci'], nd=2)} for \\texttt{{{ind}}}" in text
-        row = next(ln for ln in text.splitlines() if ln.startswith(f"{ind} ") and "&" in ln and ln.count("&") == 5)
+        row = next(ln for ln in table.splitlines() if ln.strip().startswith(f"{ind} ") and ln.count("&") == 5)
         assert f"& {ci(*b['ci'], nd=2)} &" in row, "bootstrap interval must have its own column in the within-repository table"
     d7 = boot["D7"]
     assert d7["ci"][0] < 1 < d7["ci"][1], "D7 must not be described as a clear excess"
-    assert f"its repository-bootstrap interval ({ci(*d7['ci'], nd=2)}) includes 1" in text
+    assert "The \\texttt{D7} and \\texttt{W1} intervals include 1" in text
     assert boot["W3"]["ci"][0] > 1
     assert "all significant after Benjamini--Hochberg correction" not in text
-    assert "uncertain for \\texttt{D7} once size and kind of change are controlled" in text
+    assert boot["W1"]["ci"][0] < 1 < boot["W1"]["ci"][1]
 
 
 def test_human_arm_review_funnel(r: dict, text: str):
@@ -238,8 +240,9 @@ def test_per_agent_chance_p_values(text: str):
     word = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six"}[below]
     assert f"below chance for {word} of the six agents" in text
     cop, dev, cur, cla = (groups[k] for k in ("Copilot", "Devin", "Cursor", "Claude_Code"))
-    assert f"Copilot ({neg(cop['difference_pp'])} points, {cop['n_prs']} PRs, $p = {tex_p(_p_two_sided(cop))}$)" in text
-    assert f"Devin ({neg(dev['difference_pp'])}, {dev['n_prs']} PRs, $p = {tex_p(_p_two_sided(dev))}$)" in text
+    assert cop["difference_pp"] > 0 and dev["difference_pp"] > 0
+    assert f"Copilot is above chance ({neg(cop['difference_pp'])} points, {cop['n_prs']} PRs, $p < 0.001$)" in text
+    assert f"Devin is {neg(dev['difference_pp'])} points above chance ({dev['n_prs']} PRs, $p = {tex_p(_p_two_sided(dev))}$)" in text
     assert f"({neg(cur['difference_pp'])}, {cur['n_prs']} PRs, $p = {tex_p(_p_two_sided(cur))}$)" in text
     assert f"({neg(cla['difference_pp'])}, {cla['n_prs']} PRs, $p = {tex_p(_p_two_sided(cla))}$)" in text
     significant = {k for k, g in groups.items() if _p_two_sided(g) < 0.05}
@@ -256,7 +259,7 @@ def test_parity_claim_rests_on_within_repository_interval(r: dict, text: str):
     summary = json.loads((RAW_RESULTS_DIR / "summary.json").read_text(encoding="utf-8"))
     t = summary["within_repo"]["any_indicator"]["terms"][0]
     assert 0.7 < t["ci"][0] and t["ci"][1] < 1.4
-    assert f"its interval ({ci(*t['ci'], nd=2)}) lies inside the range of 0.7 to 1.4" in text
+    assert f"Its interval ({ci(*t['ci'], nd=2)}) lies inside the post-hoc range of 0.7 to 1.4" in text
     paired = next(row for row in r["matched_pairs"]["rows"] if row["id"] == "any")
     assert paired["or_ci"][0] < 0.7, "the paired interval does not support parity"
     assert "the lower bound of the paired interval lies below the range of 0.7 to 1.4" in text
