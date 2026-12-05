@@ -12,7 +12,7 @@ import numpy as np
 import pandas as pd
 
 from risk_escape.analysis.escape import wilson_ci
-from risk_escape.config import TEX_DIR
+from risk_escape.config import FIGURES_DIR
 
 # One visual style for every figure (Elsevier / IST print): primary in BLUE, reference in GREY,
 # open axes, 300 dpi PNG, sans-serif type sized for full-width (~7.5 in) embedding.
@@ -76,17 +76,11 @@ def _style_axes(ax: plt.Axes, *, grid_axis: str | None = "y") -> None:
 
 def _save(fig: plt.Figure, out_dir: Path, stem: str) -> list[Path]:
     out_dir.mkdir(parents=True, exist_ok=True)
-    tex_fig_dir = TEX_DIR / "figures"
-    tex_fig_dir.mkdir(parents=True, exist_ok=True)
-    paths = []
     # PNG only: the manuscript embeds PNG figures at 300 dpi (IST/Elsevier minimum).
     p = out_dir / f"{stem}.png"
     fig.savefig(p, dpi=FIG_DPI, bbox_inches="tight", pad_inches=0.06)
-    p_tex = tex_fig_dir / f"{stem}.png"
-    fig.savefig(p_tex, dpi=FIG_DPI, bbox_inches="tight", pad_inches=0.06)
-    paths.append(p)
     plt.close(fig)
-    return paths
+    return [p]
 
 
 def plot_forest_rq1(cem_result: dict, out_dir: Path) -> list[Path]:
@@ -475,13 +469,12 @@ def plot_study_overview(out_dir: Path) -> list[Path]:
         _schematic_box(ax, x, y, 25, 12.5, txt, face=SCHEMATIC_FACE_STAGE, weight="bold", fontsize=8.8)
     detect_mid_x = 29 + 12
     detect_right = 29 + 24
-    _schematic_arrow(ax, 25, 69, 29, 69, style="elbow")
+    _schematic_arrow(ax, 25, 69, 29, 61, style="elbow")
     _schematic_arrow(ax, 25, 51, 29, 55, style="elbow")
     _schematic_v_arrow(ax, detect_mid_x, 74, 66)
     _schematic_v_arrow(ax, detect_mid_x, 48, 44)
-    _schematic_v_arrow(ax, detect_mid_x, 28, 24)
     for y in (78, 62, 46, 30):
-        _schematic_h_arrow(ax, detect_right, 72, y)
+        _schematic_arrow(ax, detect_right, 57, 72, y)
     fig.tight_layout(pad=0.35)
     return _save(fig, out_dir, "study_overview")
 
@@ -560,7 +553,7 @@ def plot_takeaway_model(out_dir: Path) -> list[Path]:
 
 def plot_manuscript_schematics(out_dir: Path | None = None) -> list[Path]:
     """Static manuscript schematics (PNG only; no summary.json required)."""
-    target = out_dir or (TEX_DIR / "figures")
+    target = out_dir or FIGURES_DIR
     paths: list[Path] = []
     paths += plot_framework_coverage(target)
     paths += plot_study_overview(target)

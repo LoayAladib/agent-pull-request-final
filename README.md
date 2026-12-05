@@ -31,7 +31,7 @@ The study compares security and supply-chain risk indicators in pull requests (P
 | `data/` | Cached human PR cohort (`human_prs.parquet`, `human_review_comments.parquet`) and SQLite/clone caches |
 | `results/raw/` | Current analysis outputs (`summary.json`, persistence and validation CSVs) |
 | `backups/run_2025cutoff/` | Full backup of the 2025-cutoff run (results, figures, human cohort, caches); not tracked by git |
-| `results/figures/`, `results/generated/` | Figures and auto-generated LaTeX tables |
+| `results/figures/`, `results/generated/` | PNG figures and auto-generated LaTeX tables; the manuscript references figures in `results/figures/` |
 | `validation/` | Blinded annotation sheets (development and held-out), annotator guide, and the private annotation keys |
 | `tests/` | pytest suite, including checks that manuscript numbers match the serialised results |
 | `tex/` | IST manuscript (`manuscript-ist.tex`), cover letter, bibliography, highlights (`Highlights.tex`) |

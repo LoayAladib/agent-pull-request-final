@@ -208,7 +208,7 @@ def generate_latex_artifacts(summary: dict, out_dir: Path) -> tuple[Path, Path]:
         "\n".join(
             [
                 "\\begin{table}[htbp]",
-                "\\caption{Pilot detector firing rates on 5{,}000 sampled agent pull requests (4{,}839 with patch text).}",
+                f"\\caption{{Pilot detector firing rates on {tex_int(pilot['n_sampled'])} sampled agent pull requests ({tex_int(pilot['n_with_patch'])} with patch text).}}",
                 "\\label{tab:pilot}",
                 "\\centering",
                 "\\begin{tabular}{@{}clrrr@{}}",
@@ -558,7 +558,7 @@ def generate_latex_artifacts(summary: dict, out_dir: Path) -> tuple[Path, Path]:
             names[f"has_{r['id']}"] = f"{r['id']} {_esc_tex(r['name'])}"
         w_lines = [
             "\\begin{table}[htbp]",
-            f"\\caption{{RQ1 within-repository logistic regression on all merged PRs from {tex_int(wr['n_shared_repos'])} shared repositories ({tex_int(wr['n_agent_prs'])} agent, {tex_int(wr['n_human_prs'])} human PRs): adjusted odds ratio for agent authorship with repository fixed effects, size, task type, manifest/CI touch, and quarter, and repository-clustered 95\\% CIs. Per-indicator $p$-values are Benjamini--Hochberg adjusted across the ten indicators; the two any-indicator rows report unadjusted $p$. Model-based intervals and $p$ are too narrow when events are few. The bootstrap column gives the 95\\% interval from resampling repositories and refitting the model, for the three indicators with a model-based excess; for \\texttt{{D7}} it includes 1.}}",
+            f"\\caption{{RQ1 within-repository logistic regression on merged PRs from {tex_int(wr['n_shared_repos'])} shared repositories ({tex_int(wr['n_agent_prs'])} agent, {tex_int(wr['n_human_prs'])} human PRs): adjusted odds ratio for agent authorship with repository fixed effects, size, task type, manifest/CI touch, and quarter, and repository-clustered 95\\% CIs. Per-indicator $p$-values are Benjamini--Hochberg adjusted across the ten indicators; the two any-indicator rows report unadjusted $p$. Model-based intervals can be unreliable for sparse outcomes. The bootstrap column gives 95\\% intervals from resampling repositories and refitting the model for three indicators; those for \\texttt{{D7}} and \\texttt{{W1}} include 1.}}",
             "\\label{tab:within_repo}",
             "\\centering",
             "\\footnotesize",

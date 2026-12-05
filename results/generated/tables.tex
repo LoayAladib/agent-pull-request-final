@@ -55,7 +55,7 @@ P2 & Dangerous sink (Cut) & 55 & 483 & 1.17 \\
  & $\ge 1$ frozen indicator (10 retained; excl.\ D4/D6/P2) & 520 & --- & 11.07 \\
 \bottomrule
 \end{tabularx}
-\caption{Pilot detector firing rates on 5{,}000 sampled agent pull requests (4{,}839 with patch text).}
+\caption{Pilot detector firing rates on 5{,}000 sampled agent pull requests (4{,}699 with patch text).}
 \label{tab:pilot}
 \end{table}
 
@@ -299,7 +299,7 @@ C1 Analysis suppression & 42{,}376 & 1{,}956 & 0.72 (0.60--0.87) & --- & 0.004 \
 C2 Test disabled & 29{,}891 & 1{,}094 & 0.75 (0.57--0.98) & --- & 0.08 \\
 \bottomrule
 \end{tabularx}
-\caption{RQ1 within-repository logistic regression on all merged PRs from 419 shared repositories (33{,}619 agent, 20{,}810 human PRs): adjusted odds ratio for agent authorship with repository fixed effects, size, task type, manifest/CI touch, and quarter, and repository-clustered 95\% CIs. Per-indicator $p$-values are Benjamini--Hochberg adjusted across the ten indicators; the two any-indicator rows report unadjusted $p$. Model-based intervals and $p$ are too narrow when events are few. The bootstrap column gives the 95\% interval from resampling repositories and refitting the model, for the three indicators with a model-based excess; for \texttt{D7} it includes 1.}
+\caption{RQ1 within-repository logistic regression on merged PRs from 419 shared repositories (33{,}619 agent, 20{,}810 human PRs): adjusted odds ratio for agent authorship with repository fixed effects, size, task type, manifest/CI touch, and quarter, and repository-clustered 95\% CIs. Per-indicator $p$-values are Benjamini--Hochberg adjusted across the ten indicators; the two any-indicator rows report unadjusted $p$. Model-based intervals can be unreliable for sparse outcomes. The bootstrap column gives 95\% intervals from resampling repositories and refitting the model for three indicators; those for \texttt{D7} and \texttt{W1} include 1.}
 \label{tab:within_repo}
 \end{table}
 
