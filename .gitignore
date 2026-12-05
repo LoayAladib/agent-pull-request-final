@@ -1,0 +1,42 @@
+# Manuscript and LaTeX build artifacts
+/tex/
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.spl
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python
+__pycache__/
+*.pyc
+*.egg-info/
+build/
+dist/
+.venv/
+.pytest_cache/
+
+# macOS
+.DS_Store
+
+# Local run outputs and backups
+/logs/
+/backups/
+.ruff_cache/
+
+# Large inputs and caches (18 GB): AIDev extracts, harvested human PRs, API and clone caches
+/data/
+
+# Pickled PR-level frames written by `risk_escape.cli run` (hundreds of MB, regenerable)
+results/**/frames/
+
+# Validation samples can contain sensitive source snippets
+results/**/validation_sample.csv
+/validation/annotation_sheet_blinded.csv
+/validation/heldout/annotation_sheet_heldout_blinded.csv
+
+# Private annotation keys: must not reach annotators or any shared copy until labelling is complete
+validation/**/*_DO_NOT_SHARE.csv

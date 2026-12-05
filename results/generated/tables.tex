@@ -1,0 +1,345 @@
+% Auto-generated Elsevier tables from results/raw/summary.json
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lYr@{}}
+\toprule
+Step & Filter & PRs remaining \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Agent-authored pull requests (AIDev v4)}} \\
+0 & AIDev v4 curated subset & 71{,}677 \\
+1 & Six agent labels retained (Codex, Copilot, Devin, Cursor, Claude Code, Jules) & 71{,}677 \\
+2 & Retrievable and parseable patch text & 67{,}565 \\
+3 & Merged into target branch & 48{,}451 \\
+4 & Merged with retrievable patch text & 46{,}965 \\
+5a & $\ge 1$ inline review comment (any \texttt{User} account) & 5{,}632 \\
+5b & $\ge 1$ non-author, non-bot human inline comment (Definition~2) & 5{,}158 \\
+\midrule
+\multicolumn{3}{@{}l}{\textit{Human comparison arm (same-repository GitHub harvest)}} \\
+H0--H1 & Merged human PRs with retrieved unified diff & 21{,}002 \\
+H2 & Risky human PRs ($\ge 1$ frozen indicator; excl.\ agent overlap) & 2{,}525 \\
+H3 & Risky human PRs with non-author inline comment anchors & 655 \\
+\midrule
+ & \textbf{Prevalence cohort (RQ1, exact 1:1 CEM matched pairs)} & \textbf{2{,}054} \\
+ & \textbf{Escape cohort (RQ2/RQ3, strict non-author reviewed agent PRs)} & \textbf{5{,}158} \\
+ & \textbf{Human escape/attention arm (RQ2/RQ3, risky reviewed)} & \textbf{655} \\
+\bottomrule
+\end{tabularx}
+\caption{Subject selection funnel for agent and human cohorts.}
+\label{tab:funnel}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lYrrr@{}}
+\toprule
+ID & Indicator (catalogue status) & PRs & Instances & PR \% \\
+\midrule
+D1 & New dependency (Retained) & 210 & 1{,}777 & 4.47 \\
+D2 & Unpinned version (Retained) & 175 & 1{,}959 & 3.72 \\
+D3 & Lockfile mismatch (Retained) & 83 & 127 & 1.77 \\
+D4 & Non-resolving package (Cut) & 0 & 0 & 0.00 \\
+D6 & Non-default source (Cut) & 8 & 12 & 0.17 \\
+D7 & Known-vulnerable version (Retained) & 24 & 68 & 0.51 \\
+S1 & Candidate secret (Retained) & 4 & 9 & 0.09 \\
+S3 & Key/\texttt{.env} file added (Retained) & 8 & 20 & 0.17 \\
+W1 & Permissions broadened (Retained) & 31 & 77 & 0.66 \\
+W3 & Mutable action tag (Retained) & 118 & 697 & 2.51 \\
+C1 & Analysis suppression (Retained) & 141 & 3{,}867 & 3.00 \\
+C2 & Test disabled (Retained) & 88 & 224 & 1.87 \\
+P2 & Dangerous sink (Cut) & 55 & 483 & 1.17 \\
+\midrule
+ & $\ge 1$ candidate indicator (pre-cut, incl.\ D6/P2) & 561 & --- & 11.94 \\
+ & $\ge 1$ frozen indicator (10 retained; excl.\ D4/D6/P2) & 520 & --- & 11.07 \\
+\bottomrule
+\end{tabularx}
+\caption{Pilot detector firing rates on 5{,}000 sampled agent pull requests (4{,}839 with patch text).}
+\label{tab:pilot}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lYrrrrr@{}}
+\toprule
+ID & Indicator & Agent \% & Human \% & OR & $p_{\mathrm{adj}}$ & Diff.\,(pp) \\
+\midrule
+D1 & New dependency & 2.39 & 2.39 & 1.00 & 1.00 & 0.00 \\
+D2 & Unpinned version & 2.09 & 2.09 & 1.00 & 1.00 & 0.00 \\
+D3 & Lockfile mismatch & 0.44 & 0.24 & 1.80 & 1.00 & 0.20 \\
+D7 & Known-vulnerable version & 0.05 & 0.10 & 0.50 & 1.00 & -0.05 \\
+S1 & Candidate secret & 0.05 & 0.00 & 3.00 & 1.00 & 0.05 \\
+S3 & Key/\texttt{.env} file added & 0.05 & 0.05 & 1.00 & 1.00 & 0.00 \\
+W1 & Permissions broadened & 0.15 & 0.05 & 3.00 & 1.00 & 0.10 \\
+W3 & Mutable action tag & 0.73 & 0.68 & 1.07 & 1.00 & 0.05 \\
+C1 & Analysis suppression & 2.48 & 3.46 & 0.71 & 0.80 & -0.98 \\
+C2 & Test disabled & 0.93 & 0.83 & 1.12 & 1.00 & 0.10 \\
+\midrule
+ & $\ge 1$ frozen indicator & 5.89 & 6.57 & --- & --- & --- \\
+\bottomrule
+\end{tabularx}
+\caption{RQ1 matched prevalence: agent vs.\ human pull requests (exact 1:1 CEM, $n=2{,}054$ pairs, 1{,}720 strata).}
+\label{tab:prevalence}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lYrrrrr@{}}
+\toprule
+ID & Indicator & Agent \% & Human \% & OR & $p_{\mathrm{adj}}$ & Diff.\,(pp) \\
+\midrule
+D1 & New dependency & 3.08 & 3.08 & 1.00 & 1.00 & 0.00 \\
+D2 & Unpinned version & 2.71 & 2.66 & 1.02 & 1.00 & 0.05 \\
+D3 & Lockfile mismatch & 0.78 & 0.48 & 1.61 & 0.56 & 0.30 \\
+D7 & Known-vulnerable version & 0.22 & 0.17 & 1.29 & 1.00 & 0.05 \\
+S1 & Candidate secret & 0.02 & 0.05 & 0.50 & 1.00 & -0.03 \\
+S3 & Key/\texttt{.env} file added & 0.05 & 0.05 & 1.00 & 1.00 & 0.00 \\
+W1 & Permissions broadened & 0.36 & 0.31 & 1.15 & 1.00 & 0.05 \\
+W3 & Mutable action tag & 1.31 & 1.02 & 1.29 & 0.65 & 0.29 \\
+C1 & Analysis suppression & 3.00 & 4.00 & 0.74 & 0.16 & -1.00 \\
+C2 & Test disabled & 0.78 & 1.09 & 0.71 & 0.56 & -0.31 \\
+\midrule
+ & $\ge 1$ frozen indicator & 7.51 & 8.26 & --- & --- & --- \\
+\bottomrule
+\end{tabularx}
+\caption{RQ1 sensitivity under progressive CEM coarsening (quarter/coarse-size strata, $n=4{,}129$ pairs).}
+\label{tab:cem_coarsened}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}YrrrrL{2.6cm}@{}}
+\toprule
+Specification & Pairs & $L_1$ after & Agent \% & Human \% & Significant indicators \\
+\midrule
+Exact (primary; merged agent PRs) & 2{,}054 & 0.000 & 5.89 & 6.57 & none \\
+Exact, all agent PRs & 2{,}919 & 0.000 & 6.30 & 7.33 & none \\
+Exact, excl.\ docs/agent-config PRs & 1{,}736 & 0.000 & 7.32 & 8.01 & none \\
+Coarsened: quarter, 3 size bins & 4{,}129 & 0.000 & 7.51 & 8.26 & none \\
+Coarsened: quarter, no task type & 6{,}237 & 0.000 & 8.50 & 9.22 & C1$\downarrow$ \\
+\bottomrule
+\end{tabularx}
+\caption{RQ1 under alternative matching specifications. Indicators listed are those with $p_{\mathrm{adj}} < 0.05$ (direction: $\uparrow$ agent higher, $\downarrow$ agent lower).}
+\label{tab:cem_specs}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}lYrrr@{}}
+\toprule
+ID & Indicator & Instances & Localised & Localised \% \\
+\midrule
+D1 & New dependency & 1{,}167 & 198 & 17.0 \\
+D2 & Unpinned version & 665 & 155 & 23.3 \\
+D3 & Lockfile mismatch & 99 & 25 & 25.3 \\
+D7 & Known-vulnerable version & 22 & 1 & 4.6 \\
+S1 & Candidate secret & 3 & 0 & 0.0 \\
+S3 & Key/\texttt{.env} file added & 2 & 1 & 50.0 \\
+W1 & Permissions broadened & 130 & 80 & 61.5 \\
+W3 & Mutable action tag & 675 & 332 & 49.2 \\
+C1 & Analysis suppression & 961 & 151 & 15.7 \\
+C2 & Test disabled & 156 & 24 & 15.4 \\
+\bottomrule
+\end{tabularx}
+\caption{Instance-level review localisation on merged risky agent pull requests ($n=590$ risky PRs; hunk rule, $\delta = \pm 3$ lines).}
+\label{tab:localisation}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+Category & Agent mean ($n$) & Human mean ($n$) & $p_{\mathrm{adj}}$ \\
+\midrule
+RC1 Dependency and supply chain & 16.21 (238) & 3.46 (285) & 0.011 \\
+RC2 Secret exposure & 36.02 (4) & 0.81 (4) & 1.00 \\
+RC3 CI/CD permissions & 4.36 (189) & 1.90 (55) & 0.23 \\
+RC4 Weakened controls & 4.77 (233) & 6.31 (419) & 1.00 \\
+\bottomrule
+\end{tabularx}
+\caption{Mean attention ratio by author type and risk category (Mann--Whitney $U$ with Benjamini--Hochberg $p_{\mathrm{adj}}$).}
+\label{tab:attention}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+Category & Agent RER (\%) & 95\% CI & Human RER (\%) & 95\% CI \\
+\midrule
+RC1 (instance-level) & 80.6 & 78.8--82.3 & 90.0 & 88.9--91.0 \\
+RC2 (instance-level) & 80.0 & 37.6--96.4 & 98.0 & 89.7--99.7 \\
+RC3 (instance-level) & 48.8 & 45.4--52.3 & 72.6 & 66.0--78.3 \\
+RC4 (instance-level) & 84.3 & 82.1--86.4 & 87.4 & 86.1--88.5 \\
+\midrule
+Overall (PR-level) & 57.1 & 53.1--61.1 & 67.3 & 63.6--70.8 \\
+\bottomrule
+\end{tabularx}
+\caption{Review escape rate (RER) by indicator category and author type (hunk rule, $\delta = 3$) with Wilson 95\% confidence intervals. Instance-level rows pool instances from the same PRs and repositories, so their intervals are too narrow; the PR-level row is the primary estimate.}
+\label{tab:rer}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+Analysis variant & Risky PRs & Escaped PRs & RER \% (95\% CI) \\
+\midrule
+Localisation ($\delta = 0$ lines, hunk) & 590 & 339 & 57.5 (53.4--61.4) \\
+Localisation ($\delta = 3$ lines, hunk) & 590 & 337 & 57.1 (53.1--61.1) \\
+Localisation ($\delta = 10$ lines, hunk) & 590 & 330 & 55.9 (51.9--59.9) \\
+Localisation ($\delta = 3$ lines, anchor) & 590 & 350 & 59.3 (55.3--63.2) \\
+\midrule
+High density (top quartile, $\ge$ Q75) & 149 & 68 & 45.6 (37.9--53.6) \\
+Above-median density ($\ge$ median) & 303 & 148 & 48.8 (43.3--54.5) \\
+Below-median density ($<$ median) & 287 & 189 & 65.9 (60.2--71.1) \\
+\midrule
+Excl.\ docs-only \& agent-config-only PRs & 585 & 334 & 57.1 (53.1--61.1) \\
+\bottomrule
+\end{tabularx}
+\caption{Review escape rate sensitivity across localisation windows, comment-density strata, and scope exclusions.}
+\label{tab:sensitivity}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrr@{}}
+\toprule
+Covariate & OR & 95\% CI & $p$ \\
+\midrule
+Changed LOC (log) & 1.22 & 1.07--1.38 & 0.002 \\
+Touches manifest or CI & 1.38 & 0.86--2.21 & 0.18 \\
+Number of reviewers & 0.72 & 0.57--0.91 & 0.005 \\
+Review latency (log hours) & 1.10 & 0.99--1.23 & 0.08 \\
+Repository activity (log stars) & 1.07 & 0.95--1.20 & 0.28 \\
+Task type (test vs ref) & 1.15 & 0.63--2.09 & 0.64 \\
+Task type (feat vs ref) & 1.77 & 1.10--2.85 & 0.018 \\
+Task type (fix vs ref) & 2.28 & 1.32--3.94 & 0.003 \\
+Task type (docs vs ref) & 0.96 & 0.40--2.26 & 0.92 \\
+\bottomrule
+\end{tabularx}
+\caption{Repository-clustered logistic regression predicting PR review escape ($n=590$, 357 clusters, pseudo-$R^2 = 0.055$).}
+\label{tab:escape}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrrrrr@{}}
+\toprule
+Stratum & Instances & Removed & 30\,d & 90\,d & 180\,d & 365\,d (95\% CI) \\
+\midrule
+RC1 & 2{,}692 & 898 & 87.7 & 80.9 & 73.9 & 66.6 (57.9--74.7) \\
+RC2 & 8 & 3 & 100.0 & 100.0 & 87.5 & 62.5 (20.0--100.0) \\
+RC3 & 866 & 443 & 82.3 & 77.7 & 62.9 & 48.8 (39.7--60.4) \\
+RC4 & 1{,}396 & 683 & 70.5 & 66.0 & 62.1 & 51.1 (43.8--59.0) \\
+\midrule
+Localised review & 1{,}708 & 413 & 91.8 & 88.2 & 84.1 & 75.8 (68.0--82.0) \\
+Escaped (reviewed) & 1{,}827 & 657 & 89.5 & 79.1 & 74.4 & 64.0 (52.9--73.1) \\
+No inline comment & 3{,}893 & 1{,}719 & 79.8 & 74.0 & 65.9 & 55.8 (50.0--62.0) \\
+\midrule
+Overall & 4{,}962 & 2{,}027 & 81.9 & 76.2 & 68.7 & 59.1 (53.5--65.1) \\
+\bottomrule
+\end{tabularx}
+\caption{RQ4 Kaplan--Meier survival (\%) of merged risk indicators at 30--365 days after merge, with PR-level bootstrap 95\% CIs at 365 days. Overall and category rows use the simple random sample (990 of 1{,}000 PRs cloned); review-status rows add a random supplement of reviewed PRs (1{,}411 cloned PRs in total, 667 repositories).}
+\label{tab:persistence}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+PR-level escape & PRs & Observed \% & Chance \% & 95\% interval & $p$ \\
+\midrule
+Agent PRs & 590 & 59.3 & 56.2 & 53.6--58.8 & 0.027 \\
+Human PRs & 655 & 68.5 & 64.5 & 62.0--67.0 & 0.002 \\
+\midrule
+Localisation by category & Instances & Observed \% & Chance \% & Lift & Human lift \\
+\midrule
+RC1 & 1{,}953 & 18.6 & 17.5 & 1.06 & 1.34 \\
+RC2 & 5 & 20.0 & 38.8 & 0.52 & 0.13 \\
+RC3 & 805 & 48.6 & 56.5 & 0.86 & 0.82 \\
+RC4 & 1{,}117 & 14.7 & 26.2 & 0.56 & 0.38 \\
+\bottomrule
+\end{tabularx}
+\caption{Observed review localisation versus a chance baseline in which each PR's distinct comment locations are placed uniformly at random over its commentable diff lines (anchor rule, $\delta = 3$, 10{,}000 simulations). Upper part: share of risky reviewed PRs that escape, with the 95\% interval of the chance distribution and a two-sided simulation $p$. Lower part: share of instances localised in agent PRs; lift is observed divided by chance.}
+\label{tab:chance}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{@{}Yrrrrr@{}}
+\toprule
+Outcome & PRs & Events & OR (95\% CI) & Bootstrap & $p_{\mathrm{adj}}$ \\
+\midrule
+$\ge 1$ frozen indicator & 49{,}439 & 5{,}202 & 0.89 (0.76--1.03) & --- & 0.12 \\
+$\ge 1$ indicator, repository and quarter only & 49{,}439 & 5{,}202 & 0.71 (0.61--0.83) & --- & $<$0.001 \\
+D1 New dependency & 43{,}614 & 1{,}783 & 1.26 (0.96--1.65) & --- & 0.16 \\
+D2 Unpinned version & 40{,}186 & 1{,}505 & 1.36 (1.02--1.82) & --- & 0.08 \\
+D3 Lockfile mismatch & 30{,}594 & 606 & 1.34 (0.88--2.04) & --- & 0.25 \\
+D7 Known-vulnerable version & 23{,}780 & 135 & 1.60 (1.39--1.85) & 0.70--2.77 & $<$0.001 \\
+S1 Candidate secret & 1{,}605 & 19 & 0.80 (0.17--3.63) & --- & 0.77 \\
+S3 Key/\texttt{.env} file added & 2{,}245 & 22 & 1.45 (0.58--3.59) & --- & 0.53 \\
+W1 Permissions broadened & 16{,}462 & 216 & 0.91 (0.60--1.37) & 0.62--1.34 & 0.71 \\
+W3 Mutable action tag & 39{,}186 & 773 & 1.42 (1.06--1.90) & 1.04--1.92 & 0.06 \\
+C1 Analysis suppression & 42{,}376 & 1{,}956 & 0.72 (0.60--0.87) & --- & 0.004 \\
+C2 Test disabled & 29{,}891 & 1{,}094 & 0.75 (0.57--0.98) & --- & 0.08 \\
+\bottomrule
+\end{tabularx}
+\caption{RQ1 within-repository logistic regression on all merged PRs from 419 shared repositories (33{,}619 agent, 20{,}810 human PRs): adjusted odds ratio for agent authorship with repository fixed effects, size, task type, manifest/CI touch, and quarter, and repository-clustered 95\% CIs. Per-indicator $p$-values are Benjamini--Hochberg adjusted across the ten indicators; the two any-indicator rows report unadjusted $p$. Model-based intervals and $p$ are too narrow when events are few. The bootstrap column gives the 95\% interval from resampling repositories and refitting the model, for the three indicators with a model-based excess; for \texttt{D7} it includes 1.}
+\label{tab:within_repo}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\textwidth}{@{}Yrrrrrrr@{}}
+\toprule
+Agent & Merged & Risky\,\% & OR (95\% CI) & Rev.\ risky & RER\,\% & Chance\,\% & $p$ \\
+\midrule
+Codex & 28{,}795 & 8.0 & 0.88 (0.72--1.07) & 56 & 66.1 & 75.5 & 0.09 \\
+Copilot & 11{,}731 & 9.0 & 0.72 (0.53--0.97) & 367 & 55.6 & 49.1 & $<$0.001 \\
+Devin & 2{,}817 & 11.6 & 0.94 (0.71--1.24) & 97 & 63.9 & 60.2 & 0.30 \\
+Cursor & 2{,}071 & 11.7 & 1.08 (0.76--1.53) & 34 & 61.8 & 67.0 & 0.51 \\
+Claude Code & 1{,}223 & 22.8 & 1.41 (0.98--2.02) & 30 & 70.0 & 78.4 & 0.24 \\
+Jules & 271 & 11.4 & 2.00 (0.87--4.59) & 6 & 83.3 & 74.4 & 1.00 \\
+\bottomrule
+\end{tabularx}
+\caption{Per-agent risk prevalence and review escape. Risky \% is unmatched; the within-repository OR compares each agent with human PRs in the same repositories; RER and chance \% are both under the anchor rule (observed escape, and escape expected under random comment placement), so they are directly comparable; $p$ is the two-sided simulation $p$-value for their difference.}
+\label{tab:per_agent}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{@{}Yrrrr@{}}
+\toprule
+Category & $n$ sampled & TP & Precision (\%) & 95\% CI \\
+\midrule
+RC1 & 143 & 143 & 100.0 & 97.4--100.0 \\
+RC2 & 30 & 29 & 96.7 & 83.3--99.4 \\
+RC3 & 56 & 56 & 100.0 & 93.6--100.0 \\
+RC4 & 101 & 101 & 100.0 & 96.3--100.0 \\
+RC5 (cut) & 55 & 6 & 10.9 & 5.1--21.8 \\
+\midrule
+Frozen (RC1--RC4) & 330 & 329 & 99.7 & 98.3--100.0 \\
+All sampled (incl.\ RC5) & 385 & 335 & 87.0 & 83.3--90.0 \\
+\bottomrule
+\end{tabularx}
+\caption{Detector precision on 385 stratified sampled instances (codebook-adjudicated).}
+\label{tab:precision}
+\end{table}

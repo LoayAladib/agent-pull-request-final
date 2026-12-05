@@ -1,0 +1,3243 @@
+{
+  "mode": "improved",
+  "config": {
+    "strict_non_author_comments": true,
+    "exclude_bot_logins": true,
+    "hardened_rc1_parsers": true,
+    "hardened_rc2_secrets": true,
+    "hardened_test_paths": true,
+    "exclude_workflow_lockfiles": true,
+    "enable_network_registry_lookup": false,
+    "enable_network_osv_lookup": true,
+    "pilot_sample_size": 5000,
+    "pilot_seed": 42,
+    "default_delta": 3,
+    "sensitivity_deltas": [
+      0,
+      3,
+      10
+    ],
+    "persistence_sample_size": 1000,
+    "persistence_reviewed_floor": 300,
+    "persistence_seed": 42,
+    "validation_sample_size": 385,
+    "validation_min_per_category": 30,
+    "recall_sample_size": 200,
+    "validation_seed": 42,
+    "top_human_repos": 500,
+    "exclude_merge_commits": false,
+    "agent_diff_source": "net"
+  },
+  "funnel": {
+    "step0_curated": 71677,
+    "step1_agent_labels": 71677,
+    "step2_retrievable_diff": 67565,
+    "step3_merged": 48451,
+    "step4_merged_with_patch": 46965,
+    "step5_inline_any_user": 5632,
+    "step5_inline_non_author_human": 5158,
+    "agent_breakdown": {
+      "OpenAI_Codex": 35521,
+      "Copilot": 23496,
+      "Devin": 6172,
+      "Cursor": 4059,
+      "Claude_Code": 1942,
+      "Google_Jules": 487
+    }
+  },
+  "agent_diff_source": "net",
+  "agent_diff_harvest": {
+    "status_counts": {
+      "ok_api": 69071,
+      "gone": 2079,
+      "ok_files": 504,
+      "failed": 23
+    },
+    "curated_prs": 71677,
+    "prs_with_net_diff": 67565,
+    "merged_prs": 48451,
+    "merged_gone": 1426,
+    "merged_eligible_for_fetch": 47025,
+    "merged_with_net_diff": 46965,
+    "merged_pending_or_failed": 15,
+    "coverage_vs_eligible_pct": 99.87
+  },
+  "human_arm": {
+    "n_prs_fetched": 21002,
+    "n_risky_prs": 2525,
+    "n_risky_with_inline_comments": 655
+  },
+  "pilot": {
+    "n_sampled": 5000,
+    "n_with_patch": 4699,
+    "rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "prs": 210,
+        "instances": 1777,
+        "pr_pct": 4.47,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "prs": 175,
+        "instances": 1959,
+        "pr_pct": 3.72,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "prs": 83,
+        "instances": 127,
+        "pr_pct": 1.77,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "D4",
+        "name": "Non-resolving package",
+        "prs": 0,
+        "instances": 0,
+        "pr_pct": 0.0,
+        "retained_in_frozen": false
+      },
+      {
+        "id": "D6",
+        "name": "Non-default source",
+        "prs": 8,
+        "instances": 12,
+        "pr_pct": 0.17,
+        "retained_in_frozen": false
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "prs": 24,
+        "instances": 68,
+        "pr_pct": 0.51,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "prs": 4,
+        "instances": 9,
+        "pr_pct": 0.09,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "prs": 8,
+        "instances": 20,
+        "pr_pct": 0.17,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "prs": 31,
+        "instances": 77,
+        "pr_pct": 0.66,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "prs": 118,
+        "instances": 697,
+        "pr_pct": 2.51,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "prs": 141,
+        "instances": 3867,
+        "pr_pct": 3.0,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "prs": 88,
+        "instances": 224,
+        "pr_pct": 1.87,
+        "retained_in_frozen": true
+      },
+      {
+        "id": "P2",
+        "name": "Dangerous sink",
+        "prs": 55,
+        "instances": 483,
+        "pr_pct": 1.17,
+        "retained_in_frozen": false
+      }
+    ],
+    "any_candidate_prs": 561,
+    "any_candidate_pct": 11.94,
+    "any_frozen_plus_p2_prs": 559,
+    "any_frozen_plus_p2_pct": 11.9,
+    "any_frozen_prs": 520,
+    "any_frozen_pct": 11.07
+  },
+  "cem_exact": {
+    "mode": "exact",
+    "n_agent_eligible": 33619,
+    "n_human_eligible": 20810,
+    "n_matched_pairs": 2054,
+    "n_matched_strata": 1720,
+    "discarded_agent_pct": 93.9,
+    "l1_before": 0.9289,
+    "l1_after": 0.0,
+    "overall_agent_risky_pct": 5.89,
+    "overall_human_risky_pct": 6.57,
+    "indicator_rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "agent_count": 49,
+        "human_count": 49,
+        "agent_pct": 2.39,
+        "human_pct": 2.39,
+        "odds_ratio": 1.0,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "agent_count": 43,
+        "human_count": 43,
+        "agent_pct": 2.09,
+        "human_pct": 2.09,
+        "odds_ratio": 1.0,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "agent_count": 9,
+        "human_count": 5,
+        "agent_pct": 0.44,
+        "human_pct": 0.24,
+        "odds_ratio": 1.804,
+        "p_raw": 0.42314551344837115,
+        "cliffs_delta": 0.0019,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "agent_count": 1,
+        "human_count": 2,
+        "agent_pct": 0.05,
+        "human_pct": 0.1,
+        "odds_ratio": 0.5,
+        "p_raw": 1.0,
+        "cliffs_delta": -0.0005,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "agent_count": 1,
+        "human_count": 0,
+        "agent_pct": 0.05,
+        "human_pct": 0.0,
+        "odds_ratio": 3.001,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0005,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "agent_count": 1,
+        "human_count": 1,
+        "agent_pct": 0.05,
+        "human_pct": 0.05,
+        "odds_ratio": 1.0,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "agent_count": 3,
+        "human_count": 1,
+        "agent_pct": 0.15,
+        "human_pct": 0.05,
+        "odds_ratio": 3.003,
+        "p_raw": 0.6248173182235137,
+        "cliffs_delta": 0.001,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "agent_count": 15,
+        "human_count": 14,
+        "agent_pct": 0.73,
+        "human_pct": 0.68,
+        "odds_ratio": 1.072,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0005,
+        "p_adj": 1.0
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "agent_count": 51,
+        "human_count": 71,
+        "agent_pct": 2.48,
+        "human_pct": 3.46,
+        "odds_ratio": 0.711,
+        "p_raw": 0.08035722208466799,
+        "cliffs_delta": -0.0097,
+        "p_adj": 0.8036
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "agent_count": 19,
+        "human_count": 17,
+        "agent_pct": 0.93,
+        "human_pct": 0.83,
+        "odds_ratio": 1.119,
+        "p_raw": 0.8673569914391958,
+        "cliffs_delta": 0.001,
+        "p_adj": 1.0
+      }
+    ]
+  },
+  "cem_coarsened": {
+    "mode": "coarsened_quarter",
+    "n_agent_eligible": 33619,
+    "n_human_eligible": 20810,
+    "n_matched_pairs": 4129,
+    "n_matched_strata": 2491,
+    "discarded_agent_pct": 87.7,
+    "l1_before": 0.8531,
+    "l1_after": 0.0,
+    "overall_agent_risky_pct": 7.51,
+    "overall_human_risky_pct": 8.26,
+    "indicator_rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "agent_count": 127,
+        "human_count": 127,
+        "agent_pct": 3.08,
+        "human_pct": 3.08,
+        "odds_ratio": 1.0,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "agent_count": 112,
+        "human_count": 110,
+        "agent_pct": 2.71,
+        "human_pct": 2.66,
+        "odds_ratio": 1.019,
+        "p_raw": 0.9457759917501806,
+        "cliffs_delta": 0.0005,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "agent_count": 32,
+        "human_count": 20,
+        "agent_pct": 0.78,
+        "human_pct": 0.48,
+        "odds_ratio": 1.605,
+        "p_raw": 0.12515334928996683,
+        "cliffs_delta": 0.0029,
+        "p_adj": 0.5635
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "agent_count": 9,
+        "human_count": 7,
+        "agent_pct": 0.22,
+        "human_pct": 0.17,
+        "odds_ratio": 1.286,
+        "p_raw": 0.803428874211383,
+        "cliffs_delta": 0.0005,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "agent_count": 1,
+        "human_count": 2,
+        "agent_pct": 0.02,
+        "human_pct": 0.05,
+        "odds_ratio": 0.5,
+        "p_raw": 1.0,
+        "cliffs_delta": -0.0002,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "agent_count": 2,
+        "human_count": 2,
+        "agent_pct": 0.05,
+        "human_pct": 0.05,
+        "odds_ratio": 1.0,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "agent_count": 15,
+        "human_count": 13,
+        "agent_pct": 0.36,
+        "human_pct": 0.31,
+        "odds_ratio": 1.154,
+        "p_raw": 0.8503000288961364,
+        "cliffs_delta": 0.0005,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "agent_count": 54,
+        "human_count": 42,
+        "agent_pct": 1.31,
+        "human_pct": 1.02,
+        "odds_ratio": 1.29,
+        "p_raw": 0.2586795073303477,
+        "cliffs_delta": 0.0029,
+        "p_adj": 0.6467
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "agent_count": 124,
+        "human_count": 165,
+        "agent_pct": 3.0,
+        "human_pct": 4.0,
+        "odds_ratio": 0.744,
+        "p_raw": 0.016471693985904933,
+        "cliffs_delta": -0.0099,
+        "p_adj": 0.1647
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "agent_count": 32,
+        "human_count": 45,
+        "agent_pct": 0.78,
+        "human_pct": 1.09,
+        "odds_ratio": 0.709,
+        "p_raw": 0.169059865310885,
+        "cliffs_delta": -0.0031,
+        "p_adj": 0.5635
+      }
+    ]
+  },
+  "cem_coarsened_notask": {
+    "mode": "coarsened_notask",
+    "n_agent_eligible": 33619,
+    "n_human_eligible": 20810,
+    "n_matched_pairs": 6237,
+    "n_matched_strata": 2502,
+    "discarded_agent_pct": 81.4,
+    "l1_before": 0.7785,
+    "l1_after": 0.0,
+    "overall_agent_risky_pct": 8.5,
+    "overall_human_risky_pct": 9.22,
+    "indicator_rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "agent_count": 231,
+        "human_count": 208,
+        "agent_pct": 3.7,
+        "human_pct": 3.33,
+        "odds_ratio": 1.115,
+        "p_raw": 0.28506605153486825,
+        "cliffs_delta": 0.0037,
+        "p_adj": 0.4072
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "agent_count": 201,
+        "human_count": 178,
+        "agent_pct": 3.22,
+        "human_pct": 2.85,
+        "odds_ratio": 1.134,
+        "p_raw": 0.251089363884754,
+        "cliffs_delta": 0.0037,
+        "p_adj": 0.4072
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "agent_count": 59,
+        "human_count": 44,
+        "agent_pct": 0.95,
+        "human_pct": 0.71,
+        "odds_ratio": 1.344,
+        "p_raw": 0.16568642094374844,
+        "cliffs_delta": 0.0024,
+        "p_adj": 0.4072
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "agent_count": 15,
+        "human_count": 14,
+        "agent_pct": 0.24,
+        "human_pct": 0.22,
+        "odds_ratio": 1.072,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0002,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "agent_count": 1,
+        "human_count": 5,
+        "agent_pct": 0.02,
+        "human_pct": 0.08,
+        "odds_ratio": 0.2,
+        "p_raw": 0.21863724743473636,
+        "cliffs_delta": -0.0006,
+        "p_adj": 0.4072
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "agent_count": 5,
+        "human_count": 4,
+        "agent_pct": 0.08,
+        "human_pct": 0.06,
+        "odds_ratio": 1.25,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0002,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "agent_count": 27,
+        "human_count": 24,
+        "agent_pct": 0.43,
+        "human_pct": 0.38,
+        "odds_ratio": 1.126,
+        "p_raw": 0.7793252347837216,
+        "cliffs_delta": 0.0005,
+        "p_adj": 0.9742
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "agent_count": 98,
+        "human_count": 77,
+        "agent_pct": 1.57,
+        "human_pct": 1.23,
+        "odds_ratio": 1.277,
+        "p_raw": 0.1276325079293841,
+        "cliffs_delta": 0.0034,
+        "p_adj": 0.4072
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "agent_count": 191,
+        "human_count": 298,
+        "agent_pct": 3.06,
+        "human_pct": 4.78,
+        "odds_ratio": 0.63,
+        "p_raw": 9.189948925151391e-07,
+        "cliffs_delta": -0.0172,
+        "p_adj": 0.0
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "agent_count": 53,
+        "human_count": 69,
+        "agent_pct": 0.85,
+        "human_pct": 1.11,
+        "odds_ratio": 0.766,
+        "p_raw": 0.17209289096140837,
+        "cliffs_delta": -0.0026,
+        "p_adj": 0.4072
+      }
+    ]
+  },
+  "cem_no_docs_agent_cfg": {
+    "mode": "exact",
+    "n_agent_eligible": 30051,
+    "n_human_eligible": 18962,
+    "n_matched_pairs": 1736,
+    "n_matched_strata": 1475,
+    "discarded_agent_pct": 94.2,
+    "l1_before": 0.9339,
+    "l1_after": 0.0,
+    "overall_agent_risky_pct": 7.32,
+    "overall_human_risky_pct": 8.01,
+    "indicator_rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "agent_count": 51,
+        "human_count": 50,
+        "agent_pct": 2.94,
+        "human_pct": 2.88,
+        "odds_ratio": 1.021,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0006,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "agent_count": 44,
+        "human_count": 43,
+        "agent_pct": 2.53,
+        "human_pct": 2.48,
+        "odds_ratio": 1.024,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0006,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "agent_count": 8,
+        "human_count": 4,
+        "agent_pct": 0.46,
+        "human_pct": 0.23,
+        "odds_ratio": 2.005,
+        "p_raw": 0.3868583794139226,
+        "cliffs_delta": 0.0023,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "agent_count": 1,
+        "human_count": 2,
+        "agent_pct": 0.06,
+        "human_pct": 0.12,
+        "odds_ratio": 0.5,
+        "p_raw": 1.0,
+        "cliffs_delta": -0.0006,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "agent_count": 1,
+        "human_count": 0,
+        "agent_pct": 0.06,
+        "human_pct": 0.0,
+        "odds_ratio": 3.002,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0006,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "agent_count": 1,
+        "human_count": 2,
+        "agent_pct": 0.06,
+        "human_pct": 0.12,
+        "odds_ratio": 0.5,
+        "p_raw": 1.0,
+        "cliffs_delta": -0.0006,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "agent_count": 3,
+        "human_count": 1,
+        "agent_pct": 0.17,
+        "human_pct": 0.06,
+        "odds_ratio": 3.003,
+        "p_raw": 0.6247838305096656,
+        "cliffs_delta": 0.0012,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "agent_count": 15,
+        "human_count": 15,
+        "agent_pct": 0.86,
+        "human_pct": 0.86,
+        "odds_ratio": 1.0,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "agent_count": 57,
+        "human_count": 71,
+        "agent_pct": 3.28,
+        "human_pct": 4.09,
+        "odds_ratio": 0.796,
+        "p_raw": 0.24156295810242542,
+        "cliffs_delta": -0.0081,
+        "p_adj": 1.0
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "agent_count": 20,
+        "human_count": 21,
+        "agent_pct": 1.15,
+        "human_pct": 1.21,
+        "odds_ratio": 0.952,
+        "p_raw": 1.0,
+        "cliffs_delta": -0.0006,
+        "p_adj": 1.0
+      }
+    ]
+  },
+  "cem_exact_all_agent": {
+    "mode": "exact",
+    "n_agent_eligible": 44512,
+    "n_human_eligible": 20931,
+    "n_matched_pairs": 2919,
+    "n_matched_strata": 2432,
+    "discarded_agent_pct": 93.4,
+    "l1_before": 0.9136,
+    "l1_after": 0.0,
+    "overall_agent_risky_pct": 6.3,
+    "overall_human_risky_pct": 7.33,
+    "indicator_rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "agent_count": 68,
+        "human_count": 68,
+        "agent_pct": 2.33,
+        "human_pct": 2.33,
+        "odds_ratio": 1.0,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "agent_count": 61,
+        "human_count": 57,
+        "agent_pct": 2.09,
+        "human_pct": 1.95,
+        "odds_ratio": 1.072,
+        "p_raw": 0.7803755379586529,
+        "cliffs_delta": 0.0014,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "agent_count": 15,
+        "human_count": 7,
+        "agent_pct": 0.51,
+        "human_pct": 0.24,
+        "odds_ratio": 2.149,
+        "p_raw": 0.13306869603184754,
+        "cliffs_delta": 0.0027,
+        "p_adj": 0.6653
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "agent_count": 3,
+        "human_count": 4,
+        "agent_pct": 0.1,
+        "human_pct": 0.14,
+        "odds_ratio": 0.75,
+        "p_raw": 1.0,
+        "cliffs_delta": -0.0003,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "agent_count": 2,
+        "human_count": 1,
+        "agent_pct": 0.07,
+        "human_pct": 0.03,
+        "odds_ratio": 2.001,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0003,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "agent_count": 2,
+        "human_count": 2,
+        "agent_pct": 0.07,
+        "human_pct": 0.07,
+        "odds_ratio": 1.0,
+        "p_raw": 1.0,
+        "cliffs_delta": 0.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "agent_count": 5,
+        "human_count": 1,
+        "agent_pct": 0.17,
+        "human_pct": 0.03,
+        "odds_ratio": 5.007,
+        "p_raw": 0.21850903872987684,
+        "cliffs_delta": 0.0014,
+        "p_adj": 0.7284
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "agent_count": 19,
+        "human_count": 17,
+        "agent_pct": 0.65,
+        "human_pct": 0.58,
+        "odds_ratio": 1.118,
+        "p_raw": 0.8675303672241088,
+        "cliffs_delta": 0.0007,
+        "p_adj": 1.0
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "agent_count": 82,
+        "human_count": 122,
+        "agent_pct": 2.81,
+        "human_pct": 4.18,
+        "odds_ratio": 0.663,
+        "p_raw": 0.00532401687897747,
+        "cliffs_delta": -0.0137,
+        "p_adj": 0.0532
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "agent_count": 35,
+        "human_count": 29,
+        "agent_pct": 1.2,
+        "human_pct": 0.99,
+        "odds_ratio": 1.209,
+        "p_raw": 0.5300357717293784,
+        "cliffs_delta": 0.0021,
+        "p_adj": 1.0
+      }
+    ]
+  },
+  "within_repo": {
+    "n_agent_prs": 33619,
+    "n_human_prs": 20810,
+    "n_shared_repos": 419,
+    "any_indicator": {
+      "outcome": "has_any_frozen",
+      "status": "ok",
+      "n": 49439,
+      "n_repos": 359,
+      "n_events": 5202,
+      "terms": [
+        {
+          "term": "is_agent",
+          "or": 0.885,
+          "ci": [
+            0.761,
+            1.03
+          ],
+          "p": 0.1150375532300123
+        }
+      ]
+    },
+    "any_indicator_total": {
+      "outcome": "has_any_frozen",
+      "status": "ok",
+      "n": 49439,
+      "n_repos": 359,
+      "n_events": 5202,
+      "terms": [
+        {
+          "term": "is_agent",
+          "or": 0.711,
+          "ci": [
+            0.609,
+            0.831
+          ],
+          "p": 1.7327524897760963e-05
+        }
+      ]
+    },
+    "per_indicator": [
+      {
+        "outcome": "has_D1",
+        "status": "ok",
+        "n": 43614,
+        "n_repos": 275,
+        "n_events": 1783,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 1.257,
+            "ci": [
+              0.96,
+              1.645
+            ],
+            "p": 0.09641203328301758,
+            "p_adj": 0.16068672213836263
+          }
+        ]
+      },
+      {
+        "outcome": "has_D2",
+        "status": "ok",
+        "n": 40186,
+        "n_repos": 238,
+        "n_events": 1505,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 1.36,
+            "ci": [
+              1.016,
+              1.819
+            ],
+            "p": 0.038534717192685,
+            "p_adj": 0.07706943438537
+          }
+        ]
+      },
+      {
+        "outcome": "has_D3",
+        "status": "ok",
+        "n": 30594,
+        "n_repos": 146,
+        "n_events": 606,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 1.336,
+            "ci": [
+              0.877,
+              2.035
+            ],
+            "p": 0.17779000545552925,
+            "p_adj": 0.2539857220793275
+          }
+        ]
+      },
+      {
+        "outcome": "has_D7",
+        "status": "ok",
+        "n": 23780,
+        "n_repos": 77,
+        "n_events": 135,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 1.604,
+            "ci": [
+              1.392,
+              1.849
+            ],
+            "p": 7.186226976210906e-11,
+            "p_adj": 7.186226976210906e-10
+          }
+        ]
+      },
+      {
+        "outcome": "has_S1",
+        "status": "ok",
+        "n": 1605,
+        "n_repos": 14,
+        "n_events": 19,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 0.795,
+            "ci": [
+              0.174,
+              3.63
+            ],
+            "p": 0.7669578938578355,
+            "p_adj": 0.7669578938578355
+          }
+        ]
+      },
+      {
+        "outcome": "has_S3",
+        "status": "ok",
+        "n": 2245,
+        "n_repos": 14,
+        "n_events": 22,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 1.448,
+            "ci": [
+              0.584,
+              3.589
+            ],
+            "p": 0.4244442756060858,
+            "p_adj": 0.5305553445076072
+          }
+        ]
+      },
+      {
+        "outcome": "has_W1",
+        "status": "ok",
+        "n": 16462,
+        "n_repos": 123,
+        "n_events": 216,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 0.906,
+            "ci": [
+              0.599,
+              1.368
+            ],
+            "p": 0.6375867671426578,
+            "p_adj": 0.7084297412696198
+          }
+        ]
+      },
+      {
+        "outcome": "has_W3",
+        "status": "ok",
+        "n": 39186,
+        "n_repos": 244,
+        "n_events": 773,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 1.421,
+            "ci": [
+              1.064,
+              1.899
+            ],
+            "p": 0.0173254539707342,
+            "p_adj": 0.05775151323578067
+          }
+        ]
+      },
+      {
+        "outcome": "has_C1",
+        "status": "ok",
+        "n": 42376,
+        "n_repos": 256,
+        "n_events": 1956,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 0.723,
+            "ci": [
+              0.597,
+              0.874
+            ],
+            "p": 0.0008291311250064552,
+            "p_adj": 0.004145655625032276
+          }
+        ]
+      },
+      {
+        "outcome": "has_C2",
+        "status": "ok",
+        "n": 29891,
+        "n_repos": 139,
+        "n_events": 1094,
+        "terms": [
+          {
+            "term": "is_agent",
+            "or": 0.75,
+            "ci": [
+              0.573,
+              0.982
+            ],
+            "p": 0.036194198884153816,
+            "p_adj": 0.07706943438537
+          }
+        ]
+      }
+    ],
+    "per_agent_any_indicator": {
+      "outcome": "has_any_frozen",
+      "status": "ok",
+      "n": 49439,
+      "n_repos": 359,
+      "n_events": 5202,
+      "terms": [
+        {
+          "term": "agent_Claude_Code",
+          "or": 1.41,
+          "ci": [
+            0.984,
+            2.022
+          ],
+          "p": 0.06116385601762691
+        },
+        {
+          "term": "agent_Copilot",
+          "or": 0.721,
+          "ci": [
+            0.533,
+            0.974
+          ],
+          "p": 0.03321164029833375
+        },
+        {
+          "term": "agent_Cursor",
+          "or": 1.075,
+          "ci": [
+            0.758,
+            1.525
+          ],
+          "p": 0.6848140034090202
+        },
+        {
+          "term": "agent_Devin",
+          "or": 0.94,
+          "ci": [
+            0.712,
+            1.24
+          ],
+          "p": 0.6593837919517778
+        },
+        {
+          "term": "agent_Google_Jules",
+          "or": 1.996,
+          "ci": [
+            0.868,
+            4.593
+          ],
+          "p": 0.10391695301726421
+        },
+        {
+          "term": "agent_OpenAI_Codex",
+          "or": 0.879,
+          "ci": [
+            0.721,
+            1.072
+          ],
+          "p": 0.20425652161226526
+        }
+      ]
+    }
+  },
+  "chance_agent": {
+    "delta": 3,
+    "mode": "anchor",
+    "n_sim": 10000,
+    "skipped_no_hunks": 0,
+    "overall": {
+      "n_prs": 590,
+      "observed_escaped": 350,
+      "observed_rer_pct": 59.32,
+      "observed_rer_ci": [
+        55.31,
+        63.21
+      ],
+      "chance_rer_pct": 56.24,
+      "difference_pp": 3.08,
+      "chance_rer_95_interval": [
+        53.56,
+        58.81
+      ],
+      "p_fewer_escapes_than_chance": 0.9907,
+      "p_more_escapes_than_chance": 0.0134
+    },
+    "instance_rows": [
+      {
+        "key": "D1",
+        "instances": 1167,
+        "observed_localized_pct": 16.45,
+        "chance_localized_pct": 18.48,
+        "lift": 0.89
+      },
+      {
+        "key": "D2",
+        "instances": 665,
+        "observed_localized_pct": 22.11,
+        "chance_localized_pct": 15.13,
+        "lift": 1.46
+      },
+      {
+        "key": "D3",
+        "instances": 99,
+        "observed_localized_pct": 24.24,
+        "chance_localized_pct": 23.97,
+        "lift": 1.01
+      },
+      {
+        "key": "D7",
+        "instances": 22,
+        "observed_localized_pct": 4.55,
+        "chance_localized_pct": 10.72,
+        "lift": 0.42
+      },
+      {
+        "key": "S1",
+        "instances": 3,
+        "observed_localized_pct": 0.0,
+        "chance_localized_pct": 62.69,
+        "lift": 0.0
+      },
+      {
+        "key": "S3",
+        "instances": 2,
+        "observed_localized_pct": 50.0,
+        "chance_localized_pct": 2.94,
+        "lift": 17.0
+      },
+      {
+        "key": "W1",
+        "instances": 130,
+        "observed_localized_pct": 57.69,
+        "chance_localized_pct": 65.68,
+        "lift": 0.88
+      },
+      {
+        "key": "W3",
+        "instances": 675,
+        "observed_localized_pct": 46.81,
+        "chance_localized_pct": 54.76,
+        "lift": 0.85
+      },
+      {
+        "key": "C1",
+        "instances": 961,
+        "observed_localized_pct": 14.78,
+        "chance_localized_pct": 23.88,
+        "lift": 0.62
+      },
+      {
+        "key": "C2",
+        "instances": 156,
+        "observed_localized_pct": 14.1,
+        "chance_localized_pct": 40.77,
+        "lift": 0.35
+      },
+      {
+        "key": "RC1",
+        "instances": 1953,
+        "observed_localized_pct": 18.64,
+        "chance_localized_pct": 17.53,
+        "lift": 1.06
+      },
+      {
+        "key": "RC2",
+        "instances": 5,
+        "observed_localized_pct": 20.0,
+        "chance_localized_pct": 38.79,
+        "lift": 0.52
+      },
+      {
+        "key": "RC3",
+        "instances": 805,
+        "observed_localized_pct": 48.57,
+        "chance_localized_pct": 56.53,
+        "lift": 0.86
+      },
+      {
+        "key": "RC4",
+        "instances": 1117,
+        "observed_localized_pct": 14.68,
+        "chance_localized_pct": 26.24,
+        "lift": 0.56
+      }
+    ],
+    "by_group": {
+      "Claude_Code": {
+        "n_prs": 30,
+        "observed_escaped": 21,
+        "observed_rer_pct": 70.0,
+        "observed_rer_ci": [
+          52.12,
+          83.34
+        ],
+        "chance_rer_pct": 78.44,
+        "difference_pp": -8.44,
+        "chance_rer_95_interval": [
+          66.67,
+          90.0
+        ],
+        "p_fewer_escapes_than_chance": 0.1198,
+        "p_more_escapes_than_chance": 0.9528
+      },
+      "Copilot": {
+        "n_prs": 367,
+        "observed_escaped": 204,
+        "observed_rer_pct": 55.59,
+        "observed_rer_ci": [
+          50.47,
+          60.59
+        ],
+        "chance_rer_pct": 49.14,
+        "difference_pp": 6.45,
+        "chance_rer_95_interval": [
+          45.78,
+          52.32
+        ],
+        "p_fewer_escapes_than_chance": 0.9999,
+        "p_more_escapes_than_chance": 0.0002
+      },
+      "Cursor": {
+        "n_prs": 34,
+        "observed_escaped": 21,
+        "observed_rer_pct": 61.76,
+        "observed_rer_ci": [
+          45.04,
+          76.1
+        ],
+        "chance_rer_pct": 67.01,
+        "difference_pp": -5.25,
+        "chance_rer_95_interval": [
+          55.88,
+          76.47
+        ],
+        "p_fewer_escapes_than_chance": 0.2538,
+        "p_more_escapes_than_chance": 0.8769
+      },
+      "Devin": {
+        "n_prs": 97,
+        "observed_escaped": 62,
+        "observed_rer_pct": 63.92,
+        "observed_rer_ci": [
+          54.0,
+          72.78
+        ],
+        "chance_rer_pct": 60.18,
+        "difference_pp": 3.74,
+        "chance_rer_95_interval": [
+          53.61,
+          65.98
+        ],
+        "p_fewer_escapes_than_chance": 0.9148,
+        "p_more_escapes_than_chance": 0.1505
+      },
+      "Google_Jules": {
+        "n_prs": 6,
+        "observed_escaped": 5,
+        "observed_rer_pct": 83.33,
+        "observed_rer_ci": [
+          43.65,
+          96.99
+        ],
+        "chance_rer_pct": 74.36,
+        "difference_pp": 8.97,
+        "chance_rer_95_interval": [
+          50.0,
+          100.0
+        ],
+        "p_fewer_escapes_than_chance": 0.9316,
+        "p_more_escapes_than_chance": 0.5255
+      },
+      "OpenAI_Codex": {
+        "n_prs": 56,
+        "observed_escaped": 37,
+        "observed_rer_pct": 66.07,
+        "observed_rer_ci": [
+          53.0,
+          77.08
+        ],
+        "chance_rer_pct": 75.54,
+        "difference_pp": -9.47,
+        "chance_rer_95_interval": [
+          66.07,
+          83.93
+        ],
+        "p_fewer_escapes_than_chance": 0.0445,
+        "p_more_escapes_than_chance": 0.9823
+      }
+    }
+  },
+  "chance_human": {
+    "delta": 3,
+    "mode": "anchor",
+    "n_sim": 10000,
+    "skipped_no_hunks": 0,
+    "overall": {
+      "n_prs": 655,
+      "observed_escaped": 449,
+      "observed_rer_pct": 68.55,
+      "observed_rer_ci": [
+        64.89,
+        71.99
+      ],
+      "chance_rer_pct": 64.46,
+      "difference_pp": 4.09,
+      "chance_rer_95_interval": [
+        61.98,
+        67.02
+      ],
+      "p_fewer_escapes_than_chance": 0.9996,
+      "p_more_escapes_than_chance": 0.001
+    },
+    "instance_rows": [
+      {
+        "key": "D1",
+        "instances": 1667,
+        "observed_localized_pct": 8.28,
+        "chance_localized_pct": 6.93,
+        "lift": 1.2
+      },
+      {
+        "key": "D2",
+        "instances": 1135,
+        "observed_localized_pct": 11.63,
+        "chance_localized_pct": 7.19,
+        "lift": 1.62
+      },
+      {
+        "key": "D3",
+        "instances": 244,
+        "observed_localized_pct": 3.69,
+        "chance_localized_pct": 4.42,
+        "lift": 0.84
+      },
+      {
+        "key": "D7",
+        "instances": 51,
+        "observed_localized_pct": 5.88,
+        "chance_localized_pct": 6.73,
+        "lift": 0.87
+      },
+      {
+        "key": "S1",
+        "instances": 16,
+        "observed_localized_pct": 6.25,
+        "chance_localized_pct": 48.62,
+        "lift": 0.13
+      },
+      {
+        "key": "S3",
+        "instances": 35,
+        "observed_localized_pct": 0.0,
+        "chance_localized_pct": 0.48,
+        "lift": 0.0
+      },
+      {
+        "key": "W1",
+        "instances": 30,
+        "observed_localized_pct": 30.0,
+        "chance_localized_pct": 39.84,
+        "lift": 0.75
+      },
+      {
+        "key": "W3",
+        "instances": 167,
+        "observed_localized_pct": 25.15,
+        "chance_localized_pct": 30.01,
+        "lift": 0.84
+      },
+      {
+        "key": "C1",
+        "instances": 2482,
+        "observed_localized_pct": 13.5,
+        "chance_localized_pct": 36.08,
+        "lift": 0.37
+      },
+      {
+        "key": "C2",
+        "instances": 545,
+        "observed_localized_pct": 4.95,
+        "chance_localized_pct": 11.61,
+        "lift": 0.43
+      },
+      {
+        "key": "RC1",
+        "instances": 3097,
+        "observed_localized_pct": 9.11,
+        "chance_localized_pct": 6.82,
+        "lift": 1.34
+      },
+      {
+        "key": "RC2",
+        "instances": 51,
+        "observed_localized_pct": 1.96,
+        "chance_localized_pct": 15.58,
+        "lift": 0.13
+      },
+      {
+        "key": "RC3",
+        "instances": 197,
+        "observed_localized_pct": 25.89,
+        "chance_localized_pct": 31.51,
+        "lift": 0.82
+      },
+      {
+        "key": "RC4",
+        "instances": 3027,
+        "observed_localized_pct": 11.96,
+        "chance_localized_pct": 31.67,
+        "lift": 0.38
+      }
+    ]
+  },
+  "per_agent": [
+    {
+      "agent": "OpenAI_Codex",
+      "merged_prs": 28795,
+      "risky_merged_prs": 2290,
+      "risky_pct": 7.95,
+      "risky_ci": [
+        7.65,
+        8.27
+      ],
+      "risky_reviewed_prs": 56,
+      "rer_pct": 66.07,
+      "rer_ci": [
+        53.0,
+        77.08
+      ]
+    },
+    {
+      "agent": "Copilot",
+      "merged_prs": 11731,
+      "risky_merged_prs": 1058,
+      "risky_pct": 9.02,
+      "risky_ci": [
+        8.51,
+        9.55
+      ],
+      "risky_reviewed_prs": 367,
+      "rer_pct": 52.59,
+      "rer_ci": [
+        47.48,
+        57.64
+      ]
+    },
+    {
+      "agent": "Devin",
+      "merged_prs": 2817,
+      "risky_merged_prs": 328,
+      "risky_pct": 11.64,
+      "risky_ci": [
+        10.51,
+        12.88
+      ],
+      "risky_reviewed_prs": 97,
+      "rer_pct": 61.86,
+      "rer_ci": [
+        51.91,
+        70.9
+      ]
+    },
+    {
+      "agent": "Cursor",
+      "merged_prs": 2071,
+      "risky_merged_prs": 243,
+      "risky_pct": 11.73,
+      "risky_ci": [
+        10.42,
+        13.19
+      ],
+      "risky_reviewed_prs": 34,
+      "rer_pct": 61.76,
+      "rer_ci": [
+        45.04,
+        76.1
+      ]
+    },
+    {
+      "agent": "Claude_Code",
+      "merged_prs": 1223,
+      "risky_merged_prs": 279,
+      "risky_pct": 22.81,
+      "risky_ci": [
+        20.55,
+        25.25
+      ],
+      "risky_reviewed_prs": 30,
+      "rer_pct": 70.0,
+      "rer_ci": [
+        52.12,
+        83.34
+      ]
+    },
+    {
+      "agent": "Google_Jules",
+      "merged_prs": 271,
+      "risky_merged_prs": 31,
+      "risky_pct": 11.44,
+      "risky_ci": [
+        8.18,
+        15.78
+      ],
+      "risky_reviewed_prs": 6,
+      "rer_pct": 83.33,
+      "rer_ci": [
+        43.65,
+        96.99
+      ]
+    }
+  ],
+  "d7_timing": {
+    "agent_merged_prs_d7_known": 124,
+    "agent_merged_prs_later_disclosed_only": 373,
+    "agent_merged_d7l_timing": {
+      "later": 1068,
+      "undated": 0
+    },
+    "agent_d7_instance_severity": {
+      "CRITICAL": 24,
+      "HIGH": 52,
+      "LOW": 19,
+      "MODERATE": 61,
+      "UNKNOWN": 11
+    },
+    "human_d7_instance_severity": {
+      "CRITICAL": 17,
+      "HIGH": 36,
+      "LOW": 22,
+      "MODERATE": 39,
+      "UNKNOWN": 15
+    }
+  },
+  "heldout_validation": {
+    "n_items": 400,
+    "n_excluded_dev_items": 769,
+    "by_category": {
+      "RC1": 146,
+      "RC2": 60,
+      "RC3": 80,
+      "RC4": 114
+    },
+    "codebook_precision_pct": 99.5,
+    "blinded_sheet": "/Users/loay.aladib/Downloads/agent-pull-request-final/validation/heldout/annotation_sheet_heldout_blinded.csv",
+    "private_key": "/Users/loay.aladib/Downloads/agent-pull-request-final/validation/heldout/annotation_key_heldout_DO_NOT_SHARE.csv",
+    "seed": 2026,
+    "dual_annotation": {
+      "n_items": 400,
+      "agreement_pct": 81.8,
+      "cohens_kappa_annotators": 0.5595,
+      "adjudicated_precision_pct": 63.5,
+      "adjudicated_n_positive": 254,
+      "adjudicated_ci95_pct": [
+        58.67,
+        68.07
+      ],
+      "cohens_kappa_adjudicated_vs_codebook": 0.0037
+    }
+  },
+  "escape_agent_d3": {
+    "delta": 3,
+    "mode": "hunk",
+    "n_risky_prs": 590,
+    "n_escaped_prs": 337,
+    "rer_pct": 57.12,
+    "rer_ci": [
+      53.09,
+      61.05
+    ],
+    "any_review_prs": 590,
+    "any_review_pct": 100.0,
+    "any_review_ci": [
+      99.35,
+      100.0
+    ],
+    "localized_pr_pct": 42.88,
+    "indicator_rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "instances": 1167,
+        "localized": 198,
+        "localized_pct": 16.97,
+        "escape_pct": 83.03
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "instances": 665,
+        "localized": 155,
+        "localized_pct": 23.31,
+        "escape_pct": 76.69
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "instances": 99,
+        "localized": 25,
+        "localized_pct": 25.25,
+        "escape_pct": 74.75
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "instances": 22,
+        "localized": 1,
+        "localized_pct": 4.55,
+        "escape_pct": 95.45
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "instances": 3,
+        "localized": 0,
+        "localized_pct": 0.0,
+        "escape_pct": 100.0
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "instances": 2,
+        "localized": 1,
+        "localized_pct": 50.0,
+        "escape_pct": 50.0
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "instances": 130,
+        "localized": 80,
+        "localized_pct": 61.54,
+        "escape_pct": 38.46
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "instances": 675,
+        "localized": 332,
+        "localized_pct": 49.19,
+        "escape_pct": 50.81
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "instances": 961,
+        "localized": 151,
+        "localized_pct": 15.71,
+        "escape_pct": 84.29
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "instances": 156,
+        "localized": 24,
+        "localized_pct": 15.38,
+        "escape_pct": 84.62
+      }
+    ],
+    "category_rows": [
+      {
+        "category": "RC1",
+        "pr_total": 238,
+        "pr_escaped": 184,
+        "pr_rer_pct": 77.31,
+        "pr_rer_ci": [
+          71.58,
+          82.17
+        ],
+        "inst_total": 1953,
+        "inst_escaped": 1574,
+        "inst_rer_pct": 80.59,
+        "inst_rer_ci": [
+          78.78,
+          82.29
+        ],
+        "mean_attention_ratio": 16.21,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 238
+      },
+      {
+        "category": "RC2",
+        "pr_total": 4,
+        "pr_escaped": 3,
+        "pr_rer_pct": 75.0,
+        "pr_rer_ci": [
+          30.06,
+          95.44
+        ],
+        "inst_total": 5,
+        "inst_escaped": 4,
+        "inst_rer_pct": 80.0,
+        "inst_rer_ci": [
+          37.55,
+          96.38
+        ],
+        "mean_attention_ratio": 36.022,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 4
+      },
+      {
+        "category": "RC3",
+        "pr_total": 189,
+        "pr_escaped": 76,
+        "pr_rer_pct": 40.21,
+        "pr_rer_ci": [
+          33.48,
+          47.33
+        ],
+        "inst_total": 805,
+        "inst_escaped": 393,
+        "inst_rer_pct": 48.82,
+        "inst_rer_ci": [
+          45.38,
+          52.27
+        ],
+        "mean_attention_ratio": 4.361,
+        "median_attention_ratio": 0.889,
+        "n_attention_prs": 189
+      },
+      {
+        "category": "RC4",
+        "pr_total": 233,
+        "pr_escaped": 144,
+        "pr_rer_pct": 61.8,
+        "pr_rer_ci": [
+          55.42,
+          67.8
+        ],
+        "inst_total": 1117,
+        "inst_escaped": 942,
+        "inst_rer_pct": 84.33,
+        "inst_rer_ci": [
+          82.08,
+          86.35
+        ],
+        "mean_attention_ratio": 4.773,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 233
+      }
+    ]
+  },
+  "escape_human_d3": {
+    "delta": 3,
+    "mode": "hunk",
+    "n_risky_prs": 655,
+    "n_escaped_prs": 441,
+    "rer_pct": 67.33,
+    "rer_ci": [
+      63.64,
+      70.81
+    ],
+    "any_review_prs": 655,
+    "any_review_pct": 100.0,
+    "any_review_ci": [
+      99.42,
+      100.0
+    ],
+    "localized_pr_pct": 32.67,
+    "indicator_rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "instances": 1667,
+        "localized": 151,
+        "localized_pct": 9.06,
+        "escape_pct": 90.94
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "instances": 1135,
+        "localized": 145,
+        "localized_pct": 12.78,
+        "escape_pct": 87.22
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "instances": 244,
+        "localized": 10,
+        "localized_pct": 4.1,
+        "escape_pct": 95.9
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "instances": 51,
+        "localized": 3,
+        "localized_pct": 5.88,
+        "escape_pct": 94.12
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "instances": 16,
+        "localized": 1,
+        "localized_pct": 6.25,
+        "escape_pct": 93.75
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "instances": 35,
+        "localized": 0,
+        "localized_pct": 0.0,
+        "escape_pct": 100.0
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "instances": 30,
+        "localized": 9,
+        "localized_pct": 30.0,
+        "escape_pct": 70.0
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "instances": 167,
+        "localized": 45,
+        "localized_pct": 26.95,
+        "escape_pct": 73.05
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "instances": 2482,
+        "localized": 356,
+        "localized_pct": 14.34,
+        "escape_pct": 85.66
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "instances": 545,
+        "localized": 27,
+        "localized_pct": 4.95,
+        "escape_pct": 95.05
+      }
+    ],
+    "category_rows": [
+      {
+        "category": "RC1",
+        "pr_total": 285,
+        "pr_escaped": 249,
+        "pr_rer_pct": 87.37,
+        "pr_rer_ci": [
+          83.01,
+          90.73
+        ],
+        "inst_total": 3097,
+        "inst_escaped": 2788,
+        "inst_rer_pct": 90.02,
+        "inst_rer_ci": [
+          88.92,
+          91.03
+        ],
+        "mean_attention_ratio": 3.462,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 285
+      },
+      {
+        "category": "RC2",
+        "pr_total": 4,
+        "pr_escaped": 3,
+        "pr_rer_pct": 75.0,
+        "pr_rer_ci": [
+          30.06,
+          95.44
+        ],
+        "inst_total": 51,
+        "inst_escaped": 50,
+        "inst_rer_pct": 98.04,
+        "inst_rer_ci": [
+          89.7,
+          99.65
+        ],
+        "mean_attention_ratio": 0.812,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 4
+      },
+      {
+        "category": "RC3",
+        "pr_total": 55,
+        "pr_escaped": 32,
+        "pr_rer_pct": 58.18,
+        "pr_rer_ci": [
+          45.03,
+          70.26
+        ],
+        "inst_total": 197,
+        "inst_escaped": 143,
+        "inst_rer_pct": 72.59,
+        "inst_rer_ci": [
+          65.97,
+          78.34
+        ],
+        "mean_attention_ratio": 1.904,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 55
+      },
+      {
+        "category": "RC4",
+        "pr_total": 419,
+        "pr_escaped": 253,
+        "pr_rer_pct": 60.38,
+        "pr_rer_ci": [
+          55.62,
+          64.95
+        ],
+        "inst_total": 3027,
+        "inst_escaped": 2644,
+        "inst_rer_pct": 87.35,
+        "inst_rer_ci": [
+          86.12,
+          88.48
+        ],
+        "mean_attention_ratio": 6.307,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 419
+      }
+    ]
+  },
+  "attention_comparison": [
+    {
+      "category": "RC1",
+      "agent_mean": 16.21,
+      "agent_n": 238,
+      "human_mean": 3.46,
+      "human_n": 285,
+      "p_raw": 0.0027077442020819265,
+      "p_adj": 0.0108
+    },
+    {
+      "category": "RC2",
+      "agent_mean": 36.02,
+      "agent_n": 4,
+      "human_mean": 0.81,
+      "human_n": 4,
+      "p_raw": 1.0,
+      "p_adj": 1.0
+    },
+    {
+      "category": "RC3",
+      "agent_mean": 4.36,
+      "agent_n": 189,
+      "human_mean": 1.9,
+      "human_n": 55,
+      "p_raw": 0.11393414630914869,
+      "p_adj": 0.2279
+    },
+    {
+      "category": "RC4",
+      "agent_mean": 4.77,
+      "agent_n": 233,
+      "human_mean": 6.31,
+      "human_n": 419,
+      "p_raw": 0.9347662536894396,
+      "p_adj": 1.0
+    }
+  ],
+  "escape_sensitivity_delta": [
+    {
+      "delta": 0,
+      "mode": "hunk",
+      "n_risky_prs": 590,
+      "n_escaped_prs": 339,
+      "rer_pct": 57.46,
+      "rer_ci": [
+        53.43,
+        61.39
+      ]
+    },
+    {
+      "delta": 3,
+      "mode": "hunk",
+      "n_risky_prs": 590,
+      "n_escaped_prs": 337,
+      "rer_pct": 57.12,
+      "rer_ci": [
+        53.09,
+        61.05
+      ]
+    },
+    {
+      "delta": 10,
+      "mode": "hunk",
+      "n_risky_prs": 590,
+      "n_escaped_prs": 330,
+      "rer_pct": 55.93,
+      "rer_ci": [
+        51.9,
+        59.89
+      ]
+    },
+    {
+      "delta": 3,
+      "mode": "anchor",
+      "n_risky_prs": 590,
+      "n_escaped_prs": 350,
+      "rer_pct": 59.32,
+      "rer_ci": [
+        55.31,
+        63.21
+      ]
+    }
+  ],
+  "escape_comment_density": {
+    "median_density": 7.0,
+    "q75_density": 11.935,
+    "subgroups": [
+      {
+        "subgroup": "High density (top quartile, >= Q75)",
+        "n_prs": 149,
+        "n_escaped": 68,
+        "n_repos": 92,
+        "rer_pct": 45.64,
+        "rer_ci": [
+          37.85,
+          53.64
+        ]
+      },
+      {
+        "subgroup": "Above-median density (>= median)",
+        "n_prs": 303,
+        "n_escaped": 148,
+        "n_repos": 177,
+        "rer_pct": 48.84,
+        "rer_ci": [
+          43.27,
+          54.45
+        ]
+      },
+      {
+        "subgroup": "Below-median density (< median)",
+        "n_prs": 287,
+        "n_escaped": 189,
+        "n_repos": 180,
+        "rer_pct": 65.85,
+        "rer_ci": [
+          60.19,
+          71.1
+        ]
+      }
+    ]
+  },
+  "sensitivity_no_docs_agent_cfg": {
+    "delta": 3,
+    "mode": "hunk",
+    "n_risky_prs": 585,
+    "n_escaped_prs": 334,
+    "rer_pct": 57.09,
+    "rer_ci": [
+      53.05,
+      61.05
+    ],
+    "any_review_prs": 585,
+    "any_review_pct": 100.0,
+    "any_review_ci": [
+      99.35,
+      100.0
+    ],
+    "localized_pr_pct": 42.91,
+    "indicator_rows": [
+      {
+        "id": "D1",
+        "name": "New dependency",
+        "instances": 1160,
+        "localized": 197,
+        "localized_pct": 16.98,
+        "escape_pct": 83.02
+      },
+      {
+        "id": "D2",
+        "name": "Unpinned version",
+        "instances": 655,
+        "localized": 151,
+        "localized_pct": 23.05,
+        "escape_pct": 76.95
+      },
+      {
+        "id": "D3",
+        "name": "Lockfile mismatch",
+        "instances": 95,
+        "localized": 24,
+        "localized_pct": 25.26,
+        "escape_pct": 74.74
+      },
+      {
+        "id": "D7",
+        "name": "Known-vulnerable version",
+        "instances": 21,
+        "localized": 1,
+        "localized_pct": 4.76,
+        "escape_pct": 95.24
+      },
+      {
+        "id": "S1",
+        "name": "Candidate secret",
+        "instances": 3,
+        "localized": 0,
+        "localized_pct": 0.0,
+        "escape_pct": 100.0
+      },
+      {
+        "id": "S3",
+        "name": "Key/.env file added",
+        "instances": 2,
+        "localized": 1,
+        "localized_pct": 50.0,
+        "escape_pct": 50.0
+      },
+      {
+        "id": "W1",
+        "name": "Permissions broadened",
+        "instances": 130,
+        "localized": 80,
+        "localized_pct": 61.54,
+        "escape_pct": 38.46
+      },
+      {
+        "id": "W3",
+        "name": "Mutable action tag",
+        "instances": 675,
+        "localized": 332,
+        "localized_pct": 49.19,
+        "escape_pct": 50.81
+      },
+      {
+        "id": "C1",
+        "name": "Analysis suppression",
+        "instances": 961,
+        "localized": 151,
+        "localized_pct": 15.71,
+        "escape_pct": 84.29
+      },
+      {
+        "id": "C2",
+        "name": "Test disabled",
+        "instances": 156,
+        "localized": 24,
+        "localized_pct": 15.38,
+        "escape_pct": 84.62
+      }
+    ],
+    "category_rows": [
+      {
+        "category": "RC1",
+        "pr_total": 233,
+        "pr_escaped": 181,
+        "pr_rer_pct": 77.68,
+        "pr_rer_ci": [
+          71.91,
+          82.56
+        ],
+        "inst_total": 1931,
+        "inst_escaped": 1558,
+        "inst_rer_pct": 80.68,
+        "inst_rer_ci": [
+          78.86,
+          82.38
+        ],
+        "mean_attention_ratio": 16.331,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 233
+      },
+      {
+        "category": "RC2",
+        "pr_total": 4,
+        "pr_escaped": 3,
+        "pr_rer_pct": 75.0,
+        "pr_rer_ci": [
+          30.06,
+          95.44
+        ],
+        "inst_total": 5,
+        "inst_escaped": 4,
+        "inst_rer_pct": 80.0,
+        "inst_rer_ci": [
+          37.55,
+          96.38
+        ],
+        "mean_attention_ratio": 36.022,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 4
+      },
+      {
+        "category": "RC3",
+        "pr_total": 189,
+        "pr_escaped": 76,
+        "pr_rer_pct": 40.21,
+        "pr_rer_ci": [
+          33.48,
+          47.33
+        ],
+        "inst_total": 805,
+        "inst_escaped": 393,
+        "inst_rer_pct": 48.82,
+        "inst_rer_ci": [
+          45.38,
+          52.27
+        ],
+        "mean_attention_ratio": 4.361,
+        "median_attention_ratio": 0.889,
+        "n_attention_prs": 189
+      },
+      {
+        "category": "RC4",
+        "pr_total": 233,
+        "pr_escaped": 144,
+        "pr_rer_pct": 61.8,
+        "pr_rer_ci": [
+          55.42,
+          67.8
+        ],
+        "inst_total": 1117,
+        "inst_escaped": 942,
+        "inst_rer_pct": 84.33,
+        "inst_rer_ci": [
+          82.08,
+          86.35
+        ],
+        "mean_attention_ratio": 4.773,
+        "median_attention_ratio": 0.0,
+        "n_attention_prs": 233
+      }
+    ]
+  },
+  "regression": {
+    "n_obs": 590,
+    "n_clusters": 357,
+    "pseudo_r2": 0.0548,
+    "rows": [
+      {
+        "feature": "log_loc",
+        "label": "Changed LOC (log)",
+        "coef": 0.1958,
+        "or": 1.216,
+        "ci_low": 1.073,
+        "ci_high": 1.379,
+        "p_value": 0.002255
+      },
+      {
+        "feature": "touches_manifest_ci",
+        "label": "Touches manifest or CI",
+        "coef": 0.323,
+        "or": 1.381,
+        "ci_low": 0.863,
+        "ci_high": 2.211,
+        "p_value": 0.178455
+      },
+      {
+        "feature": "n_reviewers",
+        "label": "Number of reviewers",
+        "coef": -0.3353,
+        "or": 0.715,
+        "ci_low": 0.565,
+        "ci_high": 0.906,
+        "p_value": 0.005408
+      },
+      {
+        "feature": "log_latency_h",
+        "label": "Review latency (log hours)",
+        "coef": 0.0967,
+        "or": 1.102,
+        "ci_low": 0.988,
+        "ci_high": 1.228,
+        "p_value": 0.081093
+      },
+      {
+        "feature": "log_stars",
+        "label": "Repository activity (log stars)",
+        "coef": 0.0632,
+        "or": 1.065,
+        "ci_low": 0.95,
+        "ci_high": 1.195,
+        "p_value": 0.281288
+      },
+      {
+        "feature": "task_test",
+        "label": "Task type (test vs ref)",
+        "coef": 0.1401,
+        "or": 1.15,
+        "ci_low": 0.634,
+        "ci_high": 2.086,
+        "p_value": 0.644503
+      },
+      {
+        "feature": "task_feat",
+        "label": "Task type (feat vs ref)",
+        "coef": 0.5717,
+        "or": 1.771,
+        "ci_low": 1.103,
+        "ci_high": 2.845,
+        "p_value": 0.018031
+      },
+      {
+        "feature": "task_fix",
+        "label": "Task type (fix vs ref)",
+        "coef": 0.8231,
+        "or": 2.278,
+        "ci_low": 1.318,
+        "ci_high": 3.935,
+        "p_value": 0.003171
+      },
+      {
+        "feature": "task_docs",
+        "label": "Task type (docs vs ref)",
+        "coef": -0.046,
+        "or": 0.955,
+        "ci_low": 0.403,
+        "ci_high": 2.261,
+        "p_value": 0.916652
+      }
+    ]
+  },
+  "validation": {
+    "overall": {
+      "n": 385,
+      "tp": 335,
+      "precision_pct": 87.01,
+      "ci": [
+        83.29,
+        90.01
+      ]
+    },
+    "frozen_overall": {
+      "n": 330,
+      "tp": 329,
+      "precision_pct": 99.7,
+      "ci": [
+        98.3,
+        99.95
+      ]
+    },
+    "by_category": [
+      {
+        "category": "RC1",
+        "n_sampled": 143,
+        "tp": 143,
+        "precision_pct": 100.0,
+        "ci": [
+          97.38,
+          100.0
+        ]
+      },
+      {
+        "category": "RC2",
+        "n_sampled": 30,
+        "tp": 29,
+        "precision_pct": 96.67,
+        "ci": [
+          83.33,
+          99.41
+        ]
+      },
+      {
+        "category": "RC3",
+        "n_sampled": 56,
+        "tp": 56,
+        "precision_pct": 100.0,
+        "ci": [
+          93.58,
+          100.0
+        ]
+      },
+      {
+        "category": "RC4",
+        "n_sampled": 101,
+        "tp": 101,
+        "precision_pct": 100.0,
+        "ci": [
+          96.34,
+          100.0
+        ]
+      },
+      {
+        "category": "RC5",
+        "n_sampled": 55,
+        "tp": 6,
+        "precision_pct": 10.91,
+        "ci": [
+          5.1,
+          21.83
+        ]
+      }
+    ],
+    "recall_audit": {
+      "n_unflagged_prs": 200,
+      "misses": 0,
+      "miss_rate_upper_pct": 1.88,
+      "estimated_recall_lower_pct": 98.12
+    }
+  },
+  "task_conventional_n": 11200,
+  "persistence": {
+    "sampled_prs": 1423,
+    "random_sample_prs": 1000,
+    "supplement_prs": 423,
+    "random_sample_cloned_prs": 990,
+    "random_sample_instances": 4962,
+    "checkpoints_days": [
+      30,
+      90,
+      180,
+      365
+    ],
+    "cutoff": "2026-11-30T23:59:59Z",
+    "cloned_prs": 1411,
+    "cloned_repos": 667,
+    "failed_prs": 12,
+    "n_instances": 7428,
+    "kaplan_meier": {
+      "overall": {
+        "n_instances": 4962,
+        "n_removed": 2027,
+        "n_censored": 2935,
+        "raw_removed_pct": 40.9,
+        "surv_30d_pct": 81.9,
+        "removed_km_30d_pct": 18.1,
+        "surv_90d_pct": 76.2,
+        "removed_km_90d_pct": 23.8,
+        "surv_180d_pct": 68.7,
+        "removed_km_180d_pct": 31.3,
+        "surv_365d_pct": 59.1,
+        "removed_km_365d_pct": 40.9
+      },
+      "by_category": {
+        "RC1": {
+          "n_instances": 2692,
+          "n_removed": 898,
+          "n_censored": 1794,
+          "raw_removed_pct": 33.4,
+          "surv_30d_pct": 87.7,
+          "removed_km_30d_pct": 12.3,
+          "surv_90d_pct": 80.9,
+          "removed_km_90d_pct": 19.1,
+          "surv_180d_pct": 73.9,
+          "removed_km_180d_pct": 26.1,
+          "surv_365d_pct": 66.6,
+          "removed_km_365d_pct": 33.4
+        },
+        "RC2": {
+          "n_instances": 8,
+          "n_removed": 3,
+          "n_censored": 5,
+          "raw_removed_pct": 37.5,
+          "surv_30d_pct": 100.0,
+          "removed_km_30d_pct": 0.0,
+          "surv_90d_pct": 100.0,
+          "removed_km_90d_pct": 0.0,
+          "surv_180d_pct": 87.5,
+          "removed_km_180d_pct": 12.5,
+          "surv_365d_pct": 62.5,
+          "removed_km_365d_pct": 37.5
+        },
+        "RC3": {
+          "n_instances": 866,
+          "n_removed": 443,
+          "n_censored": 423,
+          "raw_removed_pct": 51.2,
+          "surv_30d_pct": 82.3,
+          "removed_km_30d_pct": 17.7,
+          "surv_90d_pct": 77.7,
+          "removed_km_90d_pct": 22.3,
+          "surv_180d_pct": 62.9,
+          "removed_km_180d_pct": 37.1,
+          "surv_365d_pct": 48.8,
+          "removed_km_365d_pct": 51.2
+        },
+        "RC4": {
+          "n_instances": 1396,
+          "n_removed": 683,
+          "n_censored": 713,
+          "raw_removed_pct": 48.9,
+          "surv_30d_pct": 70.5,
+          "removed_km_30d_pct": 29.5,
+          "surv_90d_pct": 66.0,
+          "removed_km_90d_pct": 34.0,
+          "surv_180d_pct": 62.1,
+          "removed_km_180d_pct": 37.9,
+          "surv_365d_pct": 51.1,
+          "removed_km_365d_pct": 48.9
+        }
+      },
+      "by_review_attention": {
+        "localized": {
+          "n_instances": 1708,
+          "n_removed": 413,
+          "n_censored": 1295,
+          "raw_removed_pct": 24.2,
+          "surv_30d_pct": 91.8,
+          "removed_km_30d_pct": 8.2,
+          "surv_90d_pct": 88.2,
+          "removed_km_90d_pct": 11.8,
+          "surv_180d_pct": 84.1,
+          "removed_km_180d_pct": 15.9,
+          "surv_365d_pct": 75.8,
+          "removed_km_365d_pct": 24.2
+        },
+        "escaped_reviewed": {
+          "n_instances": 1827,
+          "n_removed": 657,
+          "n_censored": 1170,
+          "raw_removed_pct": 36.0,
+          "surv_30d_pct": 89.5,
+          "removed_km_30d_pct": 10.5,
+          "surv_90d_pct": 79.1,
+          "removed_km_90d_pct": 20.9,
+          "surv_180d_pct": 74.4,
+          "removed_km_180d_pct": 25.6,
+          "surv_365d_pct": 64.0,
+          "removed_km_365d_pct": 36.0
+        },
+        "unreviewed": {
+          "n_instances": 3893,
+          "n_removed": 1719,
+          "n_censored": 2174,
+          "raw_removed_pct": 44.2,
+          "surv_30d_pct": 79.8,
+          "removed_km_30d_pct": 20.2,
+          "surv_90d_pct": 74.0,
+          "removed_km_90d_pct": 26.0,
+          "surv_180d_pct": 65.9,
+          "removed_km_180d_pct": 34.1,
+          "surv_365d_pct": 55.8,
+          "removed_km_365d_pct": 44.2
+        }
+      }
+    },
+    "bootstrap": {
+      "n_boot": 1000,
+      "unit": "pr",
+      "checkpoints_days": [
+        30,
+        90,
+        180,
+        365
+      ],
+      "ci": {
+        "overall": [
+          [
+            77.5,
+            86.3
+          ],
+          [
+            71.4,
+            81.3
+          ],
+          [
+            63.2,
+            74.3
+          ],
+          [
+            53.5,
+            65.1
+          ]
+        ],
+        "RC1": [
+          [
+            82.0,
+            92.5
+          ],
+          [
+            73.7,
+            87.3
+          ],
+          [
+            65.0,
+            81.6
+          ],
+          [
+            57.9,
+            74.7
+          ]
+        ],
+        "RC2": [
+          [
+            100.0,
+            100.0
+          ],
+          [
+            100.0,
+            100.0
+          ],
+          [
+            50.0,
+            100.0
+          ],
+          [
+            20.0,
+            100.0
+          ]
+        ],
+        "RC3": [
+          [
+            73.6,
+            90.2
+          ],
+          [
+            68.1,
+            85.8
+          ],
+          [
+            55.1,
+            72.0
+          ],
+          [
+            39.7,
+            60.4
+          ]
+        ],
+        "RC4": [
+          [
+            62.4,
+            78.4
+          ],
+          [
+            58.2,
+            74.3
+          ],
+          [
+            54.4,
+            70.7
+          ],
+          [
+            43.8,
+            59.0
+          ]
+        ],
+        "localized": [
+          [
+            87.6,
+            95.2
+          ],
+          [
+            83.3,
+            92.1
+          ],
+          [
+            78.4,
+            88.5
+          ],
+          [
+            68.0,
+            82.0
+          ]
+        ],
+        "escaped_reviewed": [
+          [
+            82.9,
+            94.2
+          ],
+          [
+            69.9,
+            86.4
+          ],
+          [
+            64.3,
+            82.4
+          ],
+          [
+            52.9,
+            73.1
+          ]
+        ],
+        "unreviewed": [
+          [
+            74.9,
+            84.8
+          ],
+          [
+            68.9,
+            79.9
+          ],
+          [
+            60.6,
+            71.4
+          ],
+          [
+            50.0,
+            62.0
+          ]
+        ]
+      },
+      "review_differences": {
+        "localized_minus_escaped_reviewed": {
+          "estimate": [
+            2.3,
+            9.1,
+            9.7,
+            11.8
+          ],
+          "ci": [
+            [
+              -4.0,
+              9.9
+            ],
+            [
+              0.3,
+              19.1
+            ],
+            [
+              0.1,
+              20.7
+            ],
+            [
+              -0.2,
+              24.3
+            ]
+          ]
+        },
+        "localized_minus_unreviewed": {
+          "estimate": [
+            12.0,
+            14.2,
+            18.2,
+            20.0
+          ],
+          "ci": [
+            [
+              5.0,
+              18.0
+            ],
+            [
+              6.9,
+              20.8
+            ],
+            [
+              10.0,
+              25.4
+            ],
+            [
+              9.9,
+              28.5
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "equivalence": {
+    "n_pairs": 2054,
+    "alpha": 0.05,
+    "method": "unpaired two-proportion TOST on CEM marginals (conservative; ignores pairing)",
+    "overall_any_indicator": {
+      "agent_count": 121,
+      "human_count": 135,
+      "by_margin": [
+        {
+          "margin_pp": 2.0,
+          "diff_pp": -0.682,
+          "ci90_pp": [
+            -1.922,
+            0.559
+          ],
+          "p_tost": 0.040231,
+          "equivalent": true
+        },
+        {
+          "margin_pp": 3.0,
+          "diff_pp": -0.682,
+          "ci90_pp": [
+            -1.922,
+            0.559
+          ],
+          "p_tost": 0.001057,
+          "equivalent": true
+        },
+        {
+          "margin_pp": 5.0,
+          "diff_pp": -0.682,
+          "ci90_pp": [
+            -1.922,
+            0.559
+          ],
+          "p_tost": 0.0,
+          "equivalent": true
+        }
+      ]
+    },
+    "per_indicator": [
+      {
+        "id": "D1",
+        "agent_count": 49,
+        "human_count": 49,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.783,
+              0.783
+            ],
+            "p_tost": 1.3e-05,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.783,
+              0.783
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.783,
+              0.783
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "D2",
+        "agent_count": 43,
+        "human_count": 43,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.735,
+              0.735
+            ],
+            "p_tost": 4e-06,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.735,
+              0.735
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.735,
+              0.735
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "D3",
+        "agent_count": 9,
+        "human_count": 5,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": 0.195,
+            "ci90_pp": [
+              -0.104,
+              0.494
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": 0.195,
+            "ci90_pp": [
+              -0.104,
+              0.494
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": 0.195,
+            "ci90_pp": [
+              -0.104,
+              0.494
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "D7",
+        "agent_count": 1,
+        "human_count": 2,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": -0.049,
+            "ci90_pp": [
+              -0.187,
+              0.09
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": -0.049,
+            "ci90_pp": [
+              -0.187,
+              0.09
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": -0.049,
+            "ci90_pp": [
+              -0.187,
+              0.09
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "S1",
+        "agent_count": 1,
+        "human_count": 0,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": 0.049,
+            "ci90_pp": [
+              -0.031,
+              0.129
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": 0.049,
+            "ci90_pp": [
+              -0.031,
+              0.129
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": 0.049,
+            "ci90_pp": [
+              -0.031,
+              0.129
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "S3",
+        "agent_count": 1,
+        "human_count": 1,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.113,
+              0.113
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.113,
+              0.113
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": 0.0,
+            "ci90_pp": [
+              -0.113,
+              0.113
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "W1",
+        "agent_count": 3,
+        "human_count": 1,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": 0.097,
+            "ci90_pp": [
+              -0.063,
+              0.257
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": 0.097,
+            "ci90_pp": [
+              -0.063,
+              0.257
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": 0.097,
+            "ci90_pp": [
+              -0.063,
+              0.257
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "W3",
+        "agent_count": 15,
+        "human_count": 14,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": 0.049,
+            "ci90_pp": [
+              -0.381,
+              0.478
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": 0.049,
+            "ci90_pp": [
+              -0.381,
+              0.478
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": 0.049,
+            "ci90_pp": [
+              -0.381,
+              0.478
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "C1",
+        "agent_count": 51,
+        "human_count": 71,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": -0.974,
+            "ci90_pp": [
+              -1.845,
+              -0.103
+            ],
+            "p_tost": 0.026295,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": -0.974,
+            "ci90_pp": [
+              -1.845,
+              -0.103
+            ],
+            "p_tost": 6.5e-05,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": -0.974,
+            "ci90_pp": [
+              -1.845,
+              -0.103
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      },
+      {
+        "id": "C2",
+        "agent_count": 19,
+        "human_count": 17,
+        "by_margin": [
+          {
+            "margin_pp": 2.0,
+            "diff_pp": 0.097,
+            "ci90_pp": [
+              -0.381,
+              0.576
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 3.0,
+            "diff_pp": 0.097,
+            "ci90_pp": [
+              -0.381,
+              0.576
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          },
+          {
+            "margin_pp": 5.0,
+            "diff_pp": 0.097,
+            "ci90_pp": [
+              -0.381,
+              0.576
+            ],
+            "p_tost": 0.0,
+            "equivalent": true
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+Qualitative coding of escaped agent PRs (validation/qualitative_escape_sample.csv)
+==================================================================================
+
+Purpose
+-------
+Each row is one escaped agent PR: merged, risky, non-author human inline review, but no
+comment within delta=3 lines of any frozen indicator. The headline escape rate counts these
+PRs as escapes. This sample asks how often escape reflects reviewer judgement or silent
+acceptance rather than oversight.
+
+Unit of coding
+--------------
+One PR (pr_id). Code the predominant explanation for why no localised comment appears in
+the inline review record, using the PR title, indicators, example file/lines, and the
+public GitHub page (pr_url).
+
+Categories (exact strings for coder_a_label and coder_b_label)
+---------------------------------------------------------------
+expected_change   The risky hunk looks intentional given the PR purpose (e.g. dependency
+                  bump requested in title, CI permission needed for the stated task,
+                  test skip for a known flake documented elsewhere on the PR).
+silent_review     Evidence that reviewers engaged with the risk without an inline comment
+                  on the hunk (approval after discussion, issue linked in body,
+                  follow-up commit on the same file, or review comments on other files that
+                  plausibly cover the decision).
+miss              No localised comment and no sign of deliberate acceptance; the escape is
+                  best read as absent recorded attention on the hunk.
+
+Rules
+-----
+- If multiple indicators appear, code the PR once from the stratum example (example_file,
+  example_lines) and overall PR context.
+- If unsure between expected_change and silent_review, prefer silent_review when any review
+  event or PR discussion plausibly covers the decision; otherwise miss.
+- Do not use detector precision or codebook labels; this is qualitative judgement only.
+- Coders work blinded to each other's labels until both columns are filled.
+
+Procedure
+---------
+1. Coder A fills coder_a_label; Coder B fills coder_b_label independently.
+2. Run: PYTHONPATH=src python scripts/score_qualitative_escape.py
+3. Adjudicate disagreements into adjudicated_label (consensus or third tie-break).
+4. Report counts and Cohen's kappa in the manuscript when both coders are complete.

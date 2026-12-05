@@ -1,0 +1,18 @@
+{
+  "risky_reviewed_prs_with_merge_commit_detection": 683,
+  "prs_checked": 40,
+  "prs_skipped_more_than_100_files": 0,
+  "prs_failed": 1,
+  "merge_commit_instances": {
+    "confirmed": 0,
+    "absent": 827
+  },
+  "merge_commit_instances_in_pr_diff_pct": 0.0,
+  "other_instances": {
+    "confirmed": 57,
+    "absent": 40
+  },
+  "other_instances_in_pr_diff_pct": 58.8,
+  "checked_prs_with_only_merge_commit_risk": 27,
+  "of_which_no_risk_in_pr_diff": 27
+}

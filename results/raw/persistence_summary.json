@@ -1,0 +1,346 @@
+{
+  "sampled_prs": 1423,
+  "random_sample_prs": 1000,
+  "supplement_prs": 423,
+  "random_sample_cloned_prs": 990,
+  "random_sample_instances": 4962,
+  "checkpoints_days": [
+    30,
+    90,
+    180,
+    365
+  ],
+  "cutoff": "2026-11-30T23:59:59Z",
+  "cloned_prs": 1411,
+  "cloned_repos": 667,
+  "failed_prs": 12,
+  "n_instances": 7428,
+  "kaplan_meier": {
+    "overall": {
+      "n_instances": 4962,
+      "n_removed": 2027,
+      "n_censored": 2935,
+      "raw_removed_pct": 40.9,
+      "surv_30d_pct": 81.9,
+      "removed_km_30d_pct": 18.1,
+      "surv_90d_pct": 76.2,
+      "removed_km_90d_pct": 23.8,
+      "surv_180d_pct": 68.7,
+      "removed_km_180d_pct": 31.3,
+      "surv_365d_pct": 59.1,
+      "removed_km_365d_pct": 40.9
+    },
+    "by_category": {
+      "RC1": {
+        "n_instances": 2692,
+        "n_removed": 898,
+        "n_censored": 1794,
+        "raw_removed_pct": 33.4,
+        "surv_30d_pct": 87.7,
+        "removed_km_30d_pct": 12.3,
+        "surv_90d_pct": 80.9,
+        "removed_km_90d_pct": 19.1,
+        "surv_180d_pct": 73.9,
+        "removed_km_180d_pct": 26.1,
+        "surv_365d_pct": 66.6,
+        "removed_km_365d_pct": 33.4
+      },
+      "RC2": {
+        "n_instances": 8,
+        "n_removed": 3,
+        "n_censored": 5,
+        "raw_removed_pct": 37.5,
+        "surv_30d_pct": 100.0,
+        "removed_km_30d_pct": 0.0,
+        "surv_90d_pct": 100.0,
+        "removed_km_90d_pct": 0.0,
+        "surv_180d_pct": 87.5,
+        "removed_km_180d_pct": 12.5,
+        "surv_365d_pct": 62.5,
+        "removed_km_365d_pct": 37.5
+      },
+      "RC3": {
+        "n_instances": 866,
+        "n_removed": 443,
+        "n_censored": 423,
+        "raw_removed_pct": 51.2,
+        "surv_30d_pct": 82.3,
+        "removed_km_30d_pct": 17.7,
+        "surv_90d_pct": 77.7,
+        "removed_km_90d_pct": 22.3,
+        "surv_180d_pct": 62.9,
+        "removed_km_180d_pct": 37.1,
+        "surv_365d_pct": 48.8,
+        "removed_km_365d_pct": 51.2
+      },
+      "RC4": {
+        "n_instances": 1396,
+        "n_removed": 683,
+        "n_censored": 713,
+        "raw_removed_pct": 48.9,
+        "surv_30d_pct": 70.5,
+        "removed_km_30d_pct": 29.5,
+        "surv_90d_pct": 66.0,
+        "removed_km_90d_pct": 34.0,
+        "surv_180d_pct": 62.1,
+        "removed_km_180d_pct": 37.9,
+        "surv_365d_pct": 51.1,
+        "removed_km_365d_pct": 48.9
+      }
+    },
+    "by_review_attention": {
+      "localized": {
+        "n_instances": 1708,
+        "n_removed": 413,
+        "n_censored": 1295,
+        "raw_removed_pct": 24.2,
+        "surv_30d_pct": 91.8,
+        "removed_km_30d_pct": 8.2,
+        "surv_90d_pct": 88.2,
+        "removed_km_90d_pct": 11.8,
+        "surv_180d_pct": 84.1,
+        "removed_km_180d_pct": 15.9,
+        "surv_365d_pct": 75.8,
+        "removed_km_365d_pct": 24.2
+      },
+      "escaped_reviewed": {
+        "n_instances": 1827,
+        "n_removed": 657,
+        "n_censored": 1170,
+        "raw_removed_pct": 36.0,
+        "surv_30d_pct": 89.5,
+        "removed_km_30d_pct": 10.5,
+        "surv_90d_pct": 79.1,
+        "removed_km_90d_pct": 20.9,
+        "surv_180d_pct": 74.4,
+        "removed_km_180d_pct": 25.6,
+        "surv_365d_pct": 64.0,
+        "removed_km_365d_pct": 36.0
+      },
+      "unreviewed": {
+        "n_instances": 3893,
+        "n_removed": 1719,
+        "n_censored": 2174,
+        "raw_removed_pct": 44.2,
+        "surv_30d_pct": 79.8,
+        "removed_km_30d_pct": 20.2,
+        "surv_90d_pct": 74.0,
+        "removed_km_90d_pct": 26.0,
+        "surv_180d_pct": 65.9,
+        "removed_km_180d_pct": 34.1,
+        "surv_365d_pct": 55.8,
+        "removed_km_365d_pct": 44.2
+      }
+    }
+  },
+  "bootstrap": {
+    "n_boot": 1000,
+    "unit": "pr",
+    "checkpoints_days": [
+      30,
+      90,
+      180,
+      365
+    ],
+    "ci": {
+      "overall": [
+        [
+          77.5,
+          86.3
+        ],
+        [
+          71.4,
+          81.3
+        ],
+        [
+          63.2,
+          74.3
+        ],
+        [
+          53.5,
+          65.1
+        ]
+      ],
+      "RC1": [
+        [
+          82.0,
+          92.5
+        ],
+        [
+          73.7,
+          87.3
+        ],
+        [
+          65.0,
+          81.6
+        ],
+        [
+          57.9,
+          74.7
+        ]
+      ],
+      "RC2": [
+        [
+          100.0,
+          100.0
+        ],
+        [
+          100.0,
+          100.0
+        ],
+        [
+          50.0,
+          100.0
+        ],
+        [
+          20.0,
+          100.0
+        ]
+      ],
+      "RC3": [
+        [
+          73.6,
+          90.2
+        ],
+        [
+          68.1,
+          85.8
+        ],
+        [
+          55.1,
+          72.0
+        ],
+        [
+          39.7,
+          60.4
+        ]
+      ],
+      "RC4": [
+        [
+          62.4,
+          78.4
+        ],
+        [
+          58.2,
+          74.3
+        ],
+        [
+          54.4,
+          70.7
+        ],
+        [
+          43.8,
+          59.0
+        ]
+      ],
+      "localized": [
+        [
+          87.6,
+          95.2
+        ],
+        [
+          83.3,
+          92.1
+        ],
+        [
+          78.4,
+          88.5
+        ],
+        [
+          68.0,
+          82.0
+        ]
+      ],
+      "escaped_reviewed": [
+        [
+          82.9,
+          94.2
+        ],
+        [
+          69.9,
+          86.4
+        ],
+        [
+          64.3,
+          82.4
+        ],
+        [
+          52.9,
+          73.1
+        ]
+      ],
+      "unreviewed": [
+        [
+          74.9,
+          84.8
+        ],
+        [
+          68.9,
+          79.9
+        ],
+        [
+          60.6,
+          71.4
+        ],
+        [
+          50.0,
+          62.0
+        ]
+      ]
+    },
+    "review_differences": {
+      "localized_minus_escaped_reviewed": {
+        "estimate": [
+          2.3,
+          9.1,
+          9.7,
+          11.8
+        ],
+        "ci": [
+          [
+            -4.0,
+            9.9
+          ],
+          [
+            0.3,
+            19.1
+          ],
+          [
+            0.1,
+            20.7
+          ],
+          [
+            -0.2,
+            24.3
+          ]
+        ]
+      },
+      "localized_minus_unreviewed": {
+        "estimate": [
+          12.0,
+          14.2,
+          18.2,
+          20.0
+        ],
+        "ci": [
+          [
+            5.0,
+            18.0
+          ],
+          [
+            6.9,
+            20.8
+          ],
+          [
+            10.0,
+            25.4
+          ],
+          [
+            9.9,
+            28.5
+          ]
+        ]
+      }
+    }
+  }
+}

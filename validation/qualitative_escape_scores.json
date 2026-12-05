@@ -1,0 +1,11 @@
+{
+  "n_paired": 90,
+  "cohens_kappa": 0.5583,
+  "agreement_pct": 73.3,
+  "adjudicated_counts": {
+    "silent_review": 47,
+    "miss": 37,
+    "expected_change": 6
+  },
+  "disagreements": 24
+}

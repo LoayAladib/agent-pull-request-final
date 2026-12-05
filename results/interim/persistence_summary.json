@@ -1,0 +1,136 @@
+{
+  "sampled_prs": 1379,
+  "random_sample_prs": 1000,
+  "supplement_prs": 379,
+  "random_sample_cloned_prs": 968,
+  "random_sample_instances": 8735,
+  "checkpoints_days": [
+    30,
+    90,
+    180,
+    365
+  ],
+  "cutoff": "2026-11-30T23:59:59Z",
+  "cloned_prs": 1328,
+  "cloned_repos": 645,
+  "failed_prs": 51,
+  "n_instances": 14983,
+  "kaplan_meier": {
+    "overall": {
+      "n_instances": 8735,
+      "n_removed": 3969,
+      "n_censored": 4766,
+      "raw_removed_pct": 45.4,
+      "surv_30d_pct": 81.9,
+      "removed_km_30d_pct": 18.1,
+      "surv_90d_pct": 75.0,
+      "removed_km_90d_pct": 25.0,
+      "surv_180d_pct": 66.2,
+      "removed_km_180d_pct": 33.8,
+      "surv_365d_pct": 55.5,
+      "removed_km_365d_pct": 44.5
+    },
+    "by_category": {
+      "RC1": {
+        "n_instances": 4222,
+        "n_removed": 1872,
+        "n_censored": 2350,
+        "raw_removed_pct": 44.3,
+        "surv_30d_pct": 82.1,
+        "removed_km_30d_pct": 17.9,
+        "surv_90d_pct": 72.9,
+        "removed_km_90d_pct": 27.1,
+        "surv_180d_pct": 66.5,
+        "removed_km_180d_pct": 33.5,
+        "surv_365d_pct": 57.4,
+        "removed_km_365d_pct": 42.6
+      },
+      "RC2": {
+        "n_instances": 17,
+        "n_removed": 11,
+        "n_censored": 6,
+        "raw_removed_pct": 64.7,
+        "surv_30d_pct": 76.5,
+        "removed_km_30d_pct": 23.5,
+        "surv_90d_pct": 52.9,
+        "removed_km_90d_pct": 47.1,
+        "surv_180d_pct": 41.2,
+        "removed_km_180d_pct": 58.8,
+        "surv_365d_pct": 41.2,
+        "removed_km_365d_pct": 58.8
+      },
+      "RC3": {
+        "n_instances": 2080,
+        "n_removed": 1158,
+        "n_censored": 922,
+        "raw_removed_pct": 55.7,
+        "surv_30d_pct": 79.0,
+        "removed_km_30d_pct": 21.0,
+        "surv_90d_pct": 75.9,
+        "removed_km_90d_pct": 24.1,
+        "surv_180d_pct": 61.4,
+        "removed_km_180d_pct": 38.6,
+        "surv_365d_pct": 44.6,
+        "removed_km_365d_pct": 55.4
+      },
+      "RC4": {
+        "n_instances": 2416,
+        "n_removed": 928,
+        "n_censored": 1488,
+        "raw_removed_pct": 38.4,
+        "surv_30d_pct": 84.1,
+        "removed_km_30d_pct": 15.9,
+        "surv_90d_pct": 78.0,
+        "removed_km_90d_pct": 22.0,
+        "surv_180d_pct": 69.9,
+        "removed_km_180d_pct": 30.1,
+        "surv_365d_pct": 61.6,
+        "removed_km_365d_pct": 38.4
+      }
+    },
+    "by_review_attention": {
+      "localized": {
+        "n_instances": 4615,
+        "n_removed": 1887,
+        "n_censored": 2728,
+        "raw_removed_pct": 40.9,
+        "surv_30d_pct": 81.5,
+        "removed_km_30d_pct": 18.5,
+        "surv_90d_pct": 72.4,
+        "removed_km_90d_pct": 27.6,
+        "surv_180d_pct": 65.3,
+        "removed_km_180d_pct": 34.7,
+        "surv_365d_pct": 59.1,
+        "removed_km_365d_pct": 40.9
+      },
+      "escaped_reviewed": {
+        "n_instances": 4156,
+        "n_removed": 1972,
+        "n_censored": 2184,
+        "raw_removed_pct": 47.4,
+        "surv_30d_pct": 90.7,
+        "removed_km_30d_pct": 9.3,
+        "surv_90d_pct": 79.8,
+        "removed_km_90d_pct": 20.2,
+        "surv_180d_pct": 72.8,
+        "removed_km_180d_pct": 27.2,
+        "surv_365d_pct": 52.6,
+        "removed_km_365d_pct": 47.4
+      },
+      "unreviewed": {
+        "n_instances": 6212,
+        "n_removed": 2756,
+        "n_censored": 3456,
+        "raw_removed_pct": 44.4,
+        "surv_30d_pct": 81.6,
+        "removed_km_30d_pct": 18.4,
+        "surv_90d_pct": 76.4,
+        "removed_km_90d_pct": 23.6,
+        "surv_180d_pct": 67.9,
+        "removed_km_180d_pct": 32.1,
+        "surv_365d_pct": 56.9,
+        "removed_km_365d_pct": 43.1
+      }
+    }
+  }
+}

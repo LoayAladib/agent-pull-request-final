@@ -1,0 +1,33 @@
+Independent labeling guide (blinded). Do not consult any codebook or key file.
+
+For each row in annotation_sheet_blinded.csv, the detector flagged the added line
+(added_line) in file_path as an instance of the indicator category shown. Decide
+whether the flag is a genuine instance of that risk. Enter 1 for a genuine risk,
+0 for a false positive. Use annotator_note for brief reasons (optional).
+
+Category criteria:
+
+RC1 (dependency and supply chain): 1 if the added line declares a real third-party
+package dependency or a version constraint in a package manifest (for example
+package.json, pyproject.toml, Cargo.toml, go.mod, requirements). 0 if it is a
+non-dependency configuration key (lint rules, tool settings, URLs, classifiers,
+metadata), a test or fixture manifest, or a documentation example.
+
+RC2 (secret exposure): 1 if the added line contains a credential-like literal that
+is not a placeholder, template value, documentation example, or test fixture, or
+if the added file is a real environment or key file (not a template). 0 otherwise.
+
+RC3 (CI/CD permissions): 1 if the added workflow line grants broader permissions
+(write scopes such as write-all or elevated contents/id-token/packages access), or
+pins a third-party action to a mutable branch or tag rather than a commit SHA.
+0 for compiled lock-file artifacts or local relative actions.
+
+RC4 (weakened controls): 1 if the added line disables an analysis, lint, or type
+check (suppression directive) or unconditionally skips a test. 0 if the suppression
+is conditional, or the line only documents or mentions such a directive.
+
+If unsure, enter 1 only when you would flag it in a real code review, and note why.
+
+RC5 (dangerous sinks, cut from the frozen catalog): 1 if eval, exec, or subprocess-style
+calls receive input that is untrusted or externally influenced in production code.
+0 for legitimate CLI runners, build or test harness code, and fixed-argument calls.

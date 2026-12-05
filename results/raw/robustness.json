@@ -1,0 +1,912 @@
+{
+  "rebuilt": {
+    "agent_n": 590,
+    "agent_rer_pct": 57.12,
+    "human_n": 655,
+    "human_rer_pct": 67.33
+  },
+  "escape_size_adjusted": {
+    "difference_pp": -10.2,
+    "unadjusted": {
+      "or": 0.646,
+      "ci": [
+        0.488,
+        0.856
+      ],
+      "p": 0.0023493622348820875
+    },
+    "adjusted": {
+      "or": 0.716,
+      "ci": [
+        0.533,
+        0.962
+      ],
+      "p": 0.026440877928925816
+    },
+    "median_loc": {
+      "agent": 337,
+      "human": 727
+    }
+  },
+  "cluster_bootstrap": {
+    "agent_ci": [
+      52.6,
+      61.6
+    ],
+    "human_ci": [
+      62.4,
+      71.9
+    ],
+    "agent_repos": 357,
+    "human_repos": 161,
+    "share_copilot_reviewed": 62.2,
+    "per_agent": {
+      "Claude_Code": {
+        "n": 30,
+        "rer_pct": 70.0,
+        "ci": [
+          51.6,
+          86.7
+        ]
+      },
+      "Copilot": {
+        "n": 367,
+        "rer_pct": 52.6,
+        "ci": [
+          46.1,
+          59.1
+        ]
+      },
+      "Cursor": {
+        "n": 34,
+        "rer_pct": 61.8,
+        "ci": [
+          47.1,
+          76.5
+        ]
+      },
+      "Devin": {
+        "n": 97,
+        "rer_pct": 61.9,
+        "ci": [
+          53.4,
+          71.3
+        ]
+      },
+      "Google_Jules": {
+        "n": 6,
+        "rer_pct": 83.3,
+        "ci": [
+          50.0,
+          100.0
+        ]
+      },
+      "OpenAI_Codex": {
+        "n": 56,
+        "rer_pct": 66.1,
+        "ci": [
+          54.0,
+          78.3
+        ]
+      }
+    },
+    "agent_excl_copilot": {
+      "n": 223,
+      "rer_pct": 64.6,
+      "ci": [
+        58.7,
+        70.5
+      ]
+    }
+  },
+  "size_bands": {
+    "agent": {
+      "overall": {
+        "n": 590,
+        "observed_pct": 59.3,
+        "chance_pct": 56.2,
+        "difference_pp": 3.1,
+        "difference_ci": [
+          -1.7,
+          8.3
+        ]
+      },
+      "bands": {
+        "1-10": {
+          "n": 16,
+          "observed_pct": 50.0,
+          "chance_pct": 26.9,
+          "difference_pp": 23.1
+        },
+        "11-50": {
+          "n": 58,
+          "observed_pct": 34.5,
+          "chance_pct": 25.7,
+          "difference_pp": 8.7
+        },
+        "51-200": {
+          "n": 160,
+          "observed_pct": 61.9,
+          "chance_pct": 48.7,
+          "difference_pp": 13.1
+        },
+        "201-1000": {
+          "n": 203,
+          "observed_pct": 59.6,
+          "chance_pct": 57.5,
+          "difference_pp": 2.1
+        },
+        ">1000": {
+          "n": 153,
+          "observed_pct": 66.7,
+          "chance_pct": 77.1,
+          "difference_pp": -10.4
+        }
+      }
+    },
+    "human": {
+      "overall": {
+        "n": 655,
+        "observed_pct": 68.5,
+        "chance_pct": 64.5,
+        "difference_pp": 4.0,
+        "difference_ci": [
+          0.6,
+          7.5
+        ]
+      },
+      "bands": {
+        "1-10": {
+          "n": 5,
+          "observed_pct": 60.0,
+          "chance_pct": 47.9,
+          "difference_pp": 12.1
+        },
+        "11-50": {
+          "n": 36,
+          "observed_pct": 38.9,
+          "chance_pct": 51.6,
+          "difference_pp": -12.7
+        },
+        "51-200": {
+          "n": 85,
+          "observed_pct": 55.3,
+          "chance_pct": 49.3,
+          "difference_pp": 6.0
+        },
+        "201-1000": {
+          "n": 242,
+          "observed_pct": 70.7,
+          "chance_pct": 67.7,
+          "difference_pp": 3.0
+        },
+        ">1000": {
+          "n": 287,
+          "observed_pct": 74.6,
+          "chance_pct": 68.1,
+          "difference_pp": 6.4
+        }
+      }
+    }
+  },
+  "chance_restricted": {
+    "agent": {
+      "overall": {
+        "n": 590,
+        "observed_pct": 59.3,
+        "chance_pct": 53.0,
+        "difference_pp": 6.3,
+        "difference_ci": [
+          1.9,
+          11.0
+        ]
+      }
+    },
+    "human": {
+      "overall": {
+        "n": 655,
+        "observed_pct": 68.5,
+        "chance_pct": 62.0,
+        "difference_pp": 6.5,
+        "difference_ci": [
+          3.3,
+          10.2
+        ]
+      }
+    }
+  },
+  "outdated_comments": {
+    "comments_on_risky_prs": 3099,
+    "made_on_earlier_commit": 2631,
+    "made_on_earlier_commit_pct": 84.9,
+    "risky_prs_with_any_earlier_commit_comment_pct": 85.6,
+    "position_null_comments": 0,
+    "unmoved_comments_only": {
+      "n_risky_reviewed": 161,
+      "n_escaped": 103,
+      "rer_pct": 63.98,
+      "rer_ci": [
+        56.31,
+        70.99
+      ]
+    },
+    "file_level_rule": {
+      "agent": {
+        "n": 590,
+        "n_escaped": 299,
+        "rer_pct": 50.68,
+        "rer_ci": [
+          46.65,
+          54.69
+        ]
+      },
+      "human": {
+        "n": 655,
+        "n_escaped": 389,
+        "rer_pct": 59.39,
+        "rer_ci": [
+          55.58,
+          63.08
+        ]
+      }
+    },
+    "human_arm": "commit fields are not stored for the harvested human comments, so only the file-level rule applies"
+  },
+  "matched_pairs": {
+    "n_pairs": 2054,
+    "rows": [
+      {
+        "id": "any",
+        "agent_only": 61,
+        "human_only": 75,
+        "both": 60,
+        "neither": 1858,
+        "conditional_or": 0.81,
+        "or_ci": [
+          0.57,
+          1.16
+        ],
+        "p": 0.26489299040582126
+      },
+      {
+        "id": "D1",
+        "agent_only": 16,
+        "human_only": 16,
+        "both": 33,
+        "neither": 1989,
+        "conditional_or": 1.0,
+        "or_ci": [
+          0.47,
+          2.14
+        ],
+        "p": 1.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D2",
+        "agent_only": 15,
+        "human_only": 15,
+        "both": 28,
+        "neither": 1996,
+        "conditional_or": 1.0,
+        "or_ci": [
+          0.46,
+          2.2
+        ],
+        "p": 1.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D3",
+        "agent_only": 8,
+        "human_only": 4,
+        "both": 1,
+        "neither": 2041,
+        "conditional_or": 2.0,
+        "or_ci": [
+          0.54,
+          9.08
+        ],
+        "p": 0.3876953125,
+        "p_adj": 1.0
+      },
+      {
+        "id": "D7",
+        "agent_only": 1,
+        "human_only": 2,
+        "both": 0,
+        "neither": 2051,
+        "conditional_or": 0.5,
+        "or_ci": [
+          0.01,
+          9.6
+        ],
+        "p": 1.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S1",
+        "agent_only": 1,
+        "human_only": 0,
+        "both": 0,
+        "neither": 2053,
+        "conditional_or": null,
+        "or_ci": [
+          0.03,
+          null
+        ],
+        "p": 1.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "S3",
+        "agent_only": 1,
+        "human_only": 1,
+        "both": 0,
+        "neither": 2052,
+        "conditional_or": 1.0,
+        "or_ci": [
+          0.01,
+          78.5
+        ],
+        "p": 1.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W1",
+        "agent_only": 3,
+        "human_only": 1,
+        "both": 0,
+        "neither": 2050,
+        "conditional_or": 3.0,
+        "or_ci": [
+          0.24,
+          157.49
+        ],
+        "p": 0.625,
+        "p_adj": 1.0
+      },
+      {
+        "id": "W3",
+        "agent_only": 12,
+        "human_only": 11,
+        "both": 3,
+        "neither": 2028,
+        "conditional_or": 1.09,
+        "or_ci": [
+          0.44,
+          2.73
+        ],
+        "p": 1.0,
+        "p_adj": 1.0
+      },
+      {
+        "id": "C1",
+        "agent_only": 34,
+        "human_only": 54,
+        "both": 17,
+        "neither": 1949,
+        "conditional_or": 0.63,
+        "or_ci": [
+          0.4,
+          0.98
+        ],
+        "p": 0.04221061162240417,
+        "p_adj": 0.4221061162240417
+      },
+      {
+        "id": "C2",
+        "agent_only": 16,
+        "human_only": 14,
+        "both": 3,
+        "neither": 2021,
+        "conditional_or": 1.14,
+        "or_ci": [
+          0.52,
+          2.53
+        ],
+        "p": 0.8555355519056321,
+        "p_adj": 1.0
+      }
+    ]
+  },
+  "within_repo_checks": {
+    "any": {
+      "mh_or": 0.72,
+      "mh_ci": [
+        0.62,
+        0.83
+      ],
+      "events": 5202,
+      "events_agent": 2691,
+      "events_human": 2511,
+      "repos_with_events": 359,
+      "top3_repo_share_pct": 25.3,
+      "top1_repo_share_pct": 12.9
+    },
+    "D7": {
+      "mh_or": 0.84,
+      "mh_ci": [
+        0.44,
+        1.38
+      ],
+      "events": 135,
+      "events_agent": 56,
+      "events_human": 79,
+      "repos_with_events": 77,
+      "top3_repo_share_pct": 20.7,
+      "top1_repo_share_pct": 8.1
+    },
+    "W1": {
+      "mh_or": 0.74,
+      "mh_ci": [
+        0.52,
+        1.02
+      ],
+      "events": 216,
+      "events_agent": 88,
+      "events_human": 128,
+      "repos_with_events": 123,
+      "top3_repo_share_pct": 11.1,
+      "top1_repo_share_pct": 4.2
+    },
+    "W3": {
+      "mh_or": 0.98,
+      "mh_ci": [
+        0.76,
+        1.29
+      ],
+      "events": 773,
+      "events_agent": 393,
+      "events_human": 380,
+      "repos_with_events": 244,
+      "top3_repo_share_pct": 16.2,
+      "top1_repo_share_pct": 11.0
+    }
+  },
+  "review_funnel": {
+    "agent": {
+      "risky_merged": 4229,
+      "any_human_review_event": 1190,
+      "approved": 1004,
+      "inline_comment": 590,
+      "localised_comment": 253,
+      "review_event_without_inline": 600
+    },
+    "human": {
+      "risky_merged": 2525,
+      "any_human_review_event": 1375,
+      "review_event_without_inline": 720,
+      "approved": 1247,
+      "inline_comment": 655,
+      "localised_comment": 214
+    }
+  },
+  "alert_burden": {
+    "merged_prs": 46908,
+    "flagged_prs": 4229,
+    "flagged_pct": 9.0,
+    "highlights_per_flagged_pr": {
+      "median": 1.0,
+      "p90": 3.0,
+      "mean": 2.0
+    },
+    "highlights_per_100_merged_prs": 17.7,
+    "flagged_prs_with_five_or_fewer_pct": 96.0,
+    "reviewed_flagged_prs": 590
+  },
+  "bot_coverage": {
+    "risky_merged_prs": 4229,
+    "with_bot_inline_comment": 944,
+    "with_bot_comment_on_risky_hunk": 444,
+    "with_human_comment_on_risky_hunk": 253,
+    "with_bot_or_human_on_risky_hunk": 534,
+    "top_bot_accounts": {
+      "Copilot": 2505,
+      "coderabbitai[bot]": 2048,
+      "cursor[bot]": 270,
+      "github-advanced-security[bot]": 265,
+      "chatgpt-codex-connector[bot]": 256
+    }
+  },
+  "provenance": {
+    "self_review_by_agent": {
+      "Claude_Code": {
+        "prs_with_inline_comments": 306,
+        "prs_only_self_comments": 86,
+        "self_comment_pct": 42.0
+      },
+      "Copilot": {
+        "prs_with_inline_comments": 5705,
+        "prs_only_self_comments": 0,
+        "self_comment_pct": 0.0
+      },
+      "Cursor": {
+        "prs_with_inline_comments": 359,
+        "prs_only_self_comments": 138,
+        "self_comment_pct": 48.6
+      },
+      "Devin": {
+        "prs_with_inline_comments": 1122,
+        "prs_only_self_comments": 0,
+        "self_comment_pct": 0.0
+      },
+      "Google_Jules": {
+        "prs_with_inline_comments": 46,
+        "prs_only_self_comments": 0,
+        "self_comment_pct": 0.0
+      },
+      "OpenAI_Codex": {
+        "prs_with_inline_comments": 792,
+        "prs_only_self_comments": 388,
+        "self_comment_pct": 53.3
+      }
+    },
+    "operator_inclusive": {
+      "n_risky_reviewed": 709,
+      "n_escaped": 413,
+      "rer_pct": 58.25,
+      "rer_ci": [
+        54.59,
+        61.83
+      ],
+      "operated_agents": {
+        "Claude_Code": {
+          "n": 55,
+          "rer_pct": 61.8
+        },
+        "Cursor": {
+          "n": 51,
+          "rer_pct": 56.9
+        },
+        "OpenAI_Codex": {
+          "n": 133,
+          "rer_pct": 69.2
+        }
+      }
+    },
+    "agent_directed_comments": {
+      "comments_on_risky_prs": 3099,
+      "addressed_to_agent": 738,
+      "addressed_pct": 23.8,
+      "excluding_them": {
+        "n_risky_reviewed": 496,
+        "n_escaped": 287,
+        "rer_pct": 57.86,
+        "rer_ci": [
+          53.47,
+          62.13
+        ]
+      }
+    },
+    "human_arm_markers": {
+      "human_prs": 22530,
+      "with_agent_marker": 752,
+      "with_agent_marker_pct": 3.34,
+      "risky_reviewed_with_marker": 11,
+      "excluding_marked": {
+        "n_risky_reviewed": 644,
+        "rer_pct": 67.08,
+        "rer_ci": [
+          63.36,
+          70.6
+        ]
+      }
+    }
+  },
+  "qualitative_sheet": {
+    "rows": 90,
+    "by_stratum": {
+      "RC1": 30,
+      "RC2": 0,
+      "RC3": 30,
+      "RC4": 30
+    }
+  },
+  "persistence_by_indicator": {
+    "by_indicator": {
+      "C1": {
+        "instances": 950,
+        "prs": 279,
+        "surv_90d": 65.3,
+        "surv_365d": 53.3
+      },
+      "C2": {
+        "instances": 446,
+        "prs": 232,
+        "surv_90d": 67.7,
+        "surv_365d": 46.4
+      },
+      "D1": {
+        "instances": 1469,
+        "prs": 322,
+        "surv_90d": 81.5,
+        "surv_365d": 68.7
+      },
+      "D2": {
+        "instances": 1051,
+        "prs": 281,
+        "surv_90d": 79.1,
+        "surv_365d": 61.9
+      },
+      "D3": {
+        "instances": 139,
+        "prs": 118,
+        "surv_90d": 92.8,
+        "surv_365d": 85.6
+      },
+      "D7": {
+        "instances": 33,
+        "prs": 24,
+        "surv_90d": 66.7,
+        "surv_365d": 45.5
+      },
+      "W1": {
+        "instances": 85,
+        "prs": 52,
+        "surv_90d": 76.5,
+        "surv_365d": 64.7
+      },
+      "W3": {
+        "instances": 781,
+        "prs": 216,
+        "surv_90d": 77.8,
+        "surv_365d": 47.1
+      }
+    },
+    "pr_level": {
+      "prs": 990,
+      "surv_90d": 78.0,
+      "surv_365d": 62.7
+    }
+  },
+  "time_ordering": {
+    "risky_reviewed_prs": 590,
+    "commits_per_pr_median": 8.0,
+    "commits_per_pr_max": 30,
+    "prs_at_commit_cap": 23,
+    "comments": 3099,
+    "comments_placed_pct": 79.4,
+    "instances": 3880,
+    "instances_located_pct": 91.5,
+    "instances_removed_before_merge_pct": 3.7,
+    "instances_from_merge_commits_pct": 0.1,
+    "placed_prs": 480,
+    "instances_added_after_last_comment_pct": 21.6,
+    "baseline_on_placed_prs": {
+      "n": 480,
+      "n_escaped": 267,
+      "rer_pct": 55.62,
+      "rer_ci": [
+        51.15,
+        60.01
+      ]
+    },
+    "escaped_placed_prs": 267,
+    "escaped_with_all_risk_after_last_comment": 59,
+    "visible_at_last_comment": {
+      "n": 401,
+      "n_escaped": 208,
+      "rer_pct": 51.87,
+      "rer_ci": [
+        46.99,
+        56.72
+      ]
+    },
+    "present_at_merge": {
+      "n": 463,
+      "n_escaped": 266,
+      "rer_pct": 57.45,
+      "rer_ci": [
+        52.9,
+        61.88
+      ]
+    },
+    "excluding_merge_commits": {
+      "n": 480,
+      "n_escaped": 267,
+      "rer_pct": 55.62,
+      "rer_ci": [
+        51.15,
+        60.01
+      ]
+    },
+    "present_at_merge_excluding_merge_commits": {
+      "n": 463,
+      "n_escaped": 266,
+      "rer_pct": 57.45,
+      "rer_ci": [
+        52.9,
+        61.88
+      ]
+    },
+    "visible_present_and_own": {
+      "n": 380,
+      "n_escaped": 203,
+      "rer_pct": 53.42,
+      "rer_ci": [
+        48.4,
+        58.38
+      ]
+    },
+    "comment_at_or_after_hunk": {
+      "n": 480,
+      "n_escaped": 295,
+      "rer_pct": 61.46,
+      "rer_ci": [
+        57.03,
+        65.7
+      ]
+    }
+  },
+  "persistence_hazard": {
+    "instance_level": {
+      "rows": 24937,
+      "events": 2789,
+      "repos": 667,
+      "terms": {
+        "localised": {
+          "hr": 0.65,
+          "ci": [
+            0.39,
+            1.08
+          ],
+          "p": 0.09752384456383387
+        },
+        "unreviewed": {
+          "hr": 1.27,
+          "ci": [
+            0.81,
+            1.99
+          ],
+          "p": 0.2892241390154803
+        },
+        "log_activity": {
+          "hr": 1.32,
+          "ci": [
+            1.17,
+            1.48
+          ],
+          "p": 7.788390134109702e-06
+        },
+        "log_loc": {
+          "hr": 1.09,
+          "ci": [
+            0.98,
+            1.2
+          ],
+          "p": 0.09961624390689792
+        }
+      },
+      "instances": 7428,
+      "prs": 1411
+    },
+    "pr_level": {
+      "rows": 4825,
+      "events": 491,
+      "repos": 667,
+      "terms": {
+        "localised": {
+          "hr": 1.09,
+          "ci": [
+            0.77,
+            1.53
+          ],
+          "p": 0.6280606094064878
+        },
+        "unreviewed": {
+          "hr": 1.27,
+          "ci": [
+            0.9,
+            1.79
+          ],
+          "p": 0.17145128606762994
+        },
+        "log_activity": {
+          "hr": 1.39,
+          "ci": [
+            1.23,
+            1.56
+          ],
+          "p": 4.4740596558895024e-08
+        },
+        "log_loc": {
+          "hr": 1.0,
+          "ci": [
+            0.92,
+            1.09
+          ],
+          "p": 0.9719191993014714
+        }
+      },
+      "prs": 1411
+    },
+    "activity_commits_median": 935.0,
+    "prs_in_repos_without_commits_pct": 0.3
+  },
+  "persistence_removal_modes": {
+    "removed_instances": 2027,
+    "file_gone": 1075,
+    "file_gone_pct": 53.0,
+    "inconsistent": 6,
+    "prs_not_aligned": 0,
+    "by_indicator": {
+      "C1": {
+        "removed": 444,
+        "file_gone": 302,
+        "file_gone_pct": 68.0,
+        "edited_out": 141,
+        "inconsistent": 1
+      },
+      "C2": {
+        "removed": 239,
+        "file_gone": 228,
+        "file_gone_pct": 95.4,
+        "edited_out": 11
+      },
+      "D1": {
+        "removed": 460,
+        "file_gone": 198,
+        "file_gone_pct": 43.0,
+        "edited_out": 260,
+        "inconsistent": 2
+      },
+      "D2": {
+        "removed": 400,
+        "file_gone": 151,
+        "file_gone_pct": 37.8,
+        "edited_out": 247,
+        "inconsistent": 2
+      },
+      "D3": {
+        "removed": 20,
+        "file_gone": 19,
+        "file_gone_pct": 95.0,
+        "edited_out": 1
+      },
+      "D7": {
+        "removed": 18,
+        "file_gone": 5,
+        "file_gone_pct": 27.8,
+        "version_changed": 10,
+        "package_dropped": 3
+      },
+      "S1": {
+        "removed": 2,
+        "file_gone": 1,
+        "file_gone_pct": 50.0,
+        "edited_out": 1
+      },
+      "S3": {
+        "removed": 1,
+        "file_gone": 1,
+        "file_gone_pct": 100.0
+      },
+      "W1": {
+        "removed": 30,
+        "file_gone": 24,
+        "file_gone_pct": 80.0,
+        "edited_out": 6
+      },
+      "W3": {
+        "removed": 413,
+        "file_gone": 146,
+        "file_gone_pct": 35.4,
+        "pinned_to_sha": 202,
+        "reference_dropped": 64,
+        "inconsistent": 1
+      }
+    }
+  },
+  "persistence_exclusion": {
+    "sampled_prs": 1000,
+    "traced_prs": 990,
+    "untraced_prs": 10,
+    "untraced_pct": 1.0,
+    "lower_pct": 62.1,
+    "upper_pct": 63.1
+  },
+  "persistence_follow_up": {
+    "censored_before_365d": 0
+  }
+}
