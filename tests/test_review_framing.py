@@ -61,9 +61,9 @@ def test_review_escape_is_the_central_construct() -> None:
     assert "We introduce \\emph{review escape} as a new review-assurance construct" in text
     assert "Definition~3 gives the formal definition" in text
     assert "five-stage framework" in text
-    assert "We find that review does not reliably reach risk" in text
+    assert "inline comments often do not document attention near flagged changes" in text
     assert "Contrary to the assumption that review acts as an effective safeguard" not in text
-    assert "\\textbf{Review attention is not reliably directed at risk (RQ2).}" in text
+    assert "\\textbf{Limited evidence of systematically localised review attention (RQ2).}" in text
     assert "Review escape means that no inline comment falls near a risky hunk" in text
 
 
