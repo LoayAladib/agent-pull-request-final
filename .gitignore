@@ -1,5 +1,6 @@
 # Manuscript and LaTeX build artifacts
 /tex/
+/archive/
 *.aux
 *.log
 *.out
