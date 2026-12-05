@@ -108,7 +108,7 @@ def plot_forest_rq1(cem_result: dict, out_dir: Path) -> list[Path]:
     y_pos = np.arange(len(rows))[::-1]
     fig_h = max(4.2, 0.38 * len(rows) + 1.6)
     fig, ax = plt.subplots(figsize=(TEXT_WIDTH_IN * 0.92, fig_h))
-    ax.axvspan(0.7, 1.4, color=GREY_LIGHT, alpha=0.22, zorder=0, label="Parity band (0.7–1.4)")
+    ax.axvspan(0.7, 1.4, color=GREY_LIGHT, alpha=0.22, zorder=0, label="Similarity range (0.7–1.4)")
     ax.axvline(1.0, color=GREY, linestyle="--", linewidth=1.0, label="OR = 1")
     ax.errorbar(
         ors,

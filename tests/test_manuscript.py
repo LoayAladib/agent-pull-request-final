@@ -24,6 +24,9 @@ def test_ist_manuscript_is_self_contained_and_clean():
     assert "\\input{generated/" not in text
     assert "Marginal odds ratios for agent versus human PRs in the exact-matched sample" in text
     assert "These are not conditional paired odds ratios." in text
+    assert "similarity range of 0.7--1.4 was chosen post hoc" in text
+    assert "does not constitute a formal equivalence test" in text
+    assert "parity" not in text.lower()
     assert "\\ph{" not in text
     assert "VERIFY" not in text
     assert "mint before final submission" not in text
@@ -48,6 +51,22 @@ def test_figures_are_not_copied_to_tex(tmp_path, monkeypatch):
     assert paths == [tmp_path / "results" / "figures" / "framework_coverage.png"]
     assert paths[0].is_file()
     assert not tex_dir.exists()
+
+
+def test_forest_plot_labels_range_as_similarity(tmp_path, monkeypatch):
+    from risk_escape.reporting import figures
+
+    def check_legend(fig, out_dir, stem):
+        labels = [text.get_text() for text in fig.axes[0].get_legend().get_texts()]
+        assert "Similarity range (0.7–1.4)" in labels
+        figures.plt.close(fig)
+        return []
+
+    monkeypatch.setattr(figures, "_save", check_legend)
+    figures.plot_forest_rq1(
+        {"n_matched_pairs": 10, "indicator_rows": [{"id": "D1", "name": "Dependency", "agent_count": 3, "human_count": 4}]},
+        tmp_path,
+    )
 
 
 @pytest.mark.parametrize("plot_name", ["plot_framework_coverage", "plot_study_overview", "plot_takeaway_model"])
